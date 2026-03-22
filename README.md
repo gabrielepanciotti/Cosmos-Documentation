@@ -3,7 +3,13 @@
 > Multi-tenant SaaS for constraint-based shift scheduling and optimization.
 > Not a calendar — a solver with explainability, versioning, and auditability.
 
-## Quick Navigation
+## Documentation Structure
+
+This repository contains the **complete knowledge base** for SheetBoss, organized in two sections:
+
+### Technical Documentation (`docs/`)
+
+Detailed technical specs for development and AI agents.
 
 | Document | Content |
 |----------|---------|
@@ -15,18 +21,30 @@
 | [06 — Frontend](docs/06-frontend.md) | React architecture, Builder wizard, Results pages |
 | [07 — Auth & Security](docs/07-auth-and-security.md) | JWT, RBAC, tenant isolation |
 | [08 — Deployment](docs/08-deployment.md) | Dev setup, Docker, production, env vars |
-| [09 — Roadmap & Changelog](docs/09-roadmap.md) | Milestones, current status, backlog, version history |
+| [09 — Roadmap & Changelog](docs/09-roadmap.md) | Milestones, backlog by domain, version history |
 | [10 — Agent Guide](docs/10-agent-guide.md) | Agent domains, responsibilities, file ownership |
 | [Plans](docs/plans/) | Implementation plans for upcoming features |
+
+### Business Documentation (`business/`)
+
+Strategy, identity, and operations — everything beyond code.
+
+| Document | Content |
+|----------|---------|
+| [01 — Brand & Identity](business/01-brand-identity.md) | Name, vision, mission, philosophy, positioning, pitch |
+| [02 — Business Model](business/02-business-model.md) | Revenue model, pricing tiers, KPIs, market analysis |
+| [03 — Go-to-Market](business/03-go-to-market.md) | GTM phases, marketing, partnerships, legal, roadmap |
+| [04 — Users & Personas](business/04-users-and-personas.md) | Target users, 4 personas, use cases, research gaps |
+| [05 — Team & Operations](business/05-team-and-operations.md) | Team, tools, process, operational needs |
 
 ## Current Status
 
 | Milestone | Status | Description |
 |-----------|--------|-------------|
-| MVP0 | Done | Greedy solver, 10 hard+soft constraints, 78 tests |
+| MVP0 | Done (2026-03-01) | Greedy solver, 10 hard+soft constraints, 78 tests |
 | MVP1 | In progress | Activity-based architecture, availability, results persistence |
 | MVP2 | Planned | RBAC enforcement, email notifications, frontend refactoring |
-| v1.0 | Future | CSV export, audit log, refresh token rotation |
+| v1.0 | Future | CSV/ICS export, audit log, worker self-service |
 
 ## Tech Stack
 
@@ -35,6 +53,19 @@
 - **Auth**: JWT Bearer (Flask-JWT-Extended)
 - **Solver**: Greedy deterministic (OR-Tools CP-SAT as future evolution)
 - **Container**: Docker Compose (db + backend + frontend + pgAdmin)
+
+## Key Numbers
+
+| Metric | Value |
+|--------|-------|
+| SQLAlchemy models | 22 |
+| Alembic migrations | 15 |
+| Hard constraints | 10 |
+| Soft features + penalties | 11 + 2 |
+| Multi-generation seeds | 300 (top 100 returned) |
+| Passing tests | 78 |
+| Builder sections | 7 |
+| Agent domains | 9 |
 
 ## Source Code
 
