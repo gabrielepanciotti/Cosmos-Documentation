@@ -13,6 +13,7 @@ Gestita da un agente AI seguendo le regole in [SYSTEM_PROMPT.md](SYSTEM_PROMPT.m
 ├── README.md                  Questo file
 ├── SYSTEM_PROMPT.md           Istruzioni per l'agente AI
 ├── raw/                       Allegati esterni ricevuti (PDF, interviste, dump)
+├── archive/                   Snapshot read-only di vecchie versioni della doc
 └── wiki/
     ├── index.md               Mappa navigabile per dominio
     ├── log.md                 Registro operazioni

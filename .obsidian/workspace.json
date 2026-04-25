@@ -1,0 +1,234 @@
+{
+  "main": {
+    "id": "72bf75f49ba87a0f",
+    "type": "split",
+    "children": [
+      {
+        "id": "d306e3b3db08cff9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "779f2470d4680959",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Nuova scheda"
+            }
+          },
+          {
+            "id": "4dfe910158733ffc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "SYSTEM_PROMPT.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "SYSTEM_PROMPT"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "d8a577625b879ee2",
+    "type": "split",
+    "children": [
+      {
+        "id": "e76acb213694fbf1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "46f81fea062c988b",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Esplora risorse"
+            }
+          },
+          {
+            "id": "5a2ceafb9638024d",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Ricerca"
+            }
+          },
+          {
+            "id": "38a9abe48b59deb8",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Segnalibri"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "fca871533a5cfc4d",
+    "type": "split",
+    "children": [
+      {
+        "id": "dfb8681006ad868c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "76e7f8c5a94d34e5",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "SYSTEM_PROMPT.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Riferimenti a SYSTEM_PROMPT"
+            }
+          },
+          {
+            "id": "21908c953a512ff0",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "SYSTEM_PROMPT.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Collegamenti in uscita da SYSTEM_PROMPT"
+            }
+          },
+          {
+            "id": "390b7e9495da71e3",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etichette"
+            }
+          },
+          {
+            "id": "8e694c1ccbd2fd79",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Tutte le proprietà"
+            }
+          },
+          {
+            "id": "3039a50c31a90d1a",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "SYSTEM_PROMPT.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Struttura di SYSTEM_PROMPT"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Apri selezione rapida": false,
+      "graph:Apri vista grafo": false,
+      "canvas:Crea nuova lavagna": false,
+      "daily-notes:Apri nota del giorno": false,
+      "templates:Inserisci modello": false,
+      "command-palette:Apri riquadro comandi": false,
+      "bases:Crea nuova Base": false
+    }
+  },
+  "active": "4dfe910158733ffc",
+  "lastOpenFiles": [
+    "README.md.tmp.34784.1777135342000",
+    "wiki/synthesis/README.md",
+    "wiki/log.md.tmp.34784.1777135336128",
+    "raw/README.md",
+    "archive/README.md",
+    "archive/README.md.tmp.34784.1777135331954",
+    "archive/2026-04-25_pre-restructure/README.md",
+    "archive/2026-04-25_pre-restructure/clickup_todolist.md",
+    "archive/2026-04-25_pre-restructure/docs/plans/2026-03-16-published-schedules.md",
+    "archive/2026-04-25_pre-restructure/docs/plans/2026-03-15-shift-model-redesign.md",
+    "archive/2026-04-25_pre-restructure/docs/plans/2026-03-15-builder-redesign.md",
+    "archive/2026-04-25_pre-restructure/docs/10-agent-guide.md",
+    "archive/2026-04-25_pre-restructure/docs/09-roadmap.md",
+    "archive/2026-04-25_pre-restructure/docs/08-deployment.md",
+    "archive/2026-04-25_pre-restructure/docs/07-auth-and-security.md",
+    "archive/2026-04-25_pre-restructure/docs/06-frontend.md",
+    "archive/2026-04-25_pre-restructure/docs/05-scheduler-engine.md",
+    "archive/2026-04-25_pre-restructure/docs/04-api-reference.md",
+    "archive/2026-04-25_pre-restructure/docs/03-database-schema.md",
+    "archive/2026-04-25_pre-restructure/docs/02-architecture.md",
+    "archive/2026-04-25_pre-restructure/docs/01-vision-and-scope.md",
+    "archive/2026-04-25_pre-restructure/business/project-summary-for-llm.md",
+    "archive/2026-04-25_pre-restructure/business/05-team-and-operations.md",
+    "archive/2026-04-25_pre-restructure/business/04-users-and-personas.md",
+    "archive/2026-04-25_pre-restructure/business/03-go-to-market.md",
+    "archive/2026-04-25_pre-restructure/business/02-business-model.md",
+    "archive/2026-04-25_pre-restructure/SYSTEM_PROMPT-original.md",
+    "archive/2026-04-25_pre-restructure/README-original.md",
+    "archive/2026-04-25_pre-restructure/docs/plans",
+    "archive/2026-04-25_pre-restructure/docs",
+    "archive/2026-04-25_pre-restructure/business",
+    "archive/2026-04-25_pre-restructure",
+    "archive",
+    "Senza nome.canvas"
+  ]
+}
