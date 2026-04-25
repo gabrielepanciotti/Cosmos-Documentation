@@ -1,3 +1,9 @@
+---
+tags: [finance, business-model, pricing, revenue, kpi]
+created: 2026-04-25
+sources: ""
+---
+
 # Business Model
 
 ## Revenue Model

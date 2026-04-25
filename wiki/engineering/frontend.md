@@ -1,3 +1,9 @@
+---
+tags: [engineering, frontend, react, ui]
+created: 2026-04-25
+sources: ""
+---
+
 # 06 — Frontend
 
 **Stack**: React 18 + Vite 5 + Tailwind CSS + Lucide icons

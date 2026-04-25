@@ -1,3 +1,9 @@
+---
+tags: [product, plans, published-schedules]
+created: 2026-03-16
+sources: ""
+---
+
 # Published Schedules + Unified TopBar — Implementation Plan
 
 **Goal**: Enable users to select a generated combination as the definitive schedule, view it in a calendar page with multiple views, manage worker availabilities, and regenerate schedules. Also unify the TopBar across all pages.

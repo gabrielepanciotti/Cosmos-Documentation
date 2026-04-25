@@ -1,3 +1,9 @@
+---
+tags: [engineering, api, endpoints, contracts]
+created: 2026-04-25
+sources: ""
+---
+
 # 04 — API Reference
 
 **Base URL**: `http://localhost:8010/api/v1`

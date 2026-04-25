@@ -1,3 +1,9 @@
+---
+tags: [product, vision, scope, principles]
+created: 2026-04-25
+sources: ""
+---
+
 # 01 — Vision & Scope
 
 ## What SheetBoss Does

@@ -1,3 +1,9 @@
+---
+tags: [product, plans, shift-model, redesign]
+created: 2026-03-15
+sources: ""
+---
+
 # Shift Model Redesign — Implementation Plan
 
 **Goal**: Decouple worker shifts from role requirements, add maxShiftDuration/minBreakHours params, role-based requirement UI, and specialization/generalist scoring.

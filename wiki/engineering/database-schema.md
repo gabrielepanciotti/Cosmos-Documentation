@@ -1,3 +1,9 @@
+---
+tags: [engineering, database, schema, postgres, alembic]
+created: 2026-04-25
+sources: ""
+---
+
 # 03 — Database Schema
 
 **Engine**: PostgreSQL 16 | **DB**: sheetboss_dev | **User**: sheetboss | **Port**: 5434

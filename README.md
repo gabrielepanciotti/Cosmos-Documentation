@@ -1,77 +1,56 @@
-# SheetBoss — AI Shift Manager SaaS
+# SheetBoss — Knowledge Base
 
-> Multi-tenant SaaS for constraint-based shift scheduling and optimization.
-> Not a calendar — a solver with explainability, versioning, and auditability.
+Base di conoscenza operativa di tutta l'azienda **SheetBoss** (AI Shift Manager SaaS) — copre Product, Engineering, Sales, Marketing, Operations, Finance, Legal, People, Customers.
 
-## Documentation Structure
+Gestita da un agente AI seguendo le regole in [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md).
 
-This repository contains the **complete knowledge base** for SheetBoss, organized in two sections:
+---
 
-### Technical Documentation (`docs/`)
+## Struttura
 
-Detailed technical specs for development and AI agents.
+```
+.
+├── README.md                  Questo file
+├── SYSTEM_PROMPT.md           Istruzioni per l'agente AI
+├── raw/                       Allegati esterni ricevuti (PDF, interviste, dump)
+└── wiki/
+    ├── index.md               Mappa navigabile per dominio
+    ├── log.md                 Registro operazioni
+    ├── schema.md              Istruzioni operative (copia rapida del SYSTEM_PROMPT)
+    │
+    ├── product/               Vision, scope, roadmap, feature spec
+    ├── engineering/           Architecture, DB, API, frontend, auth, deployment
+    ├── sales/                 Pipeline, pricing operativo, script
+    ├── marketing/             Brand, GTM, contenuti, canali
+    ├── operations/            Processi, runbook, supporto, todolist
+    ├── finance/               Business model, unit economics, P&L
+    ├── legal/                 Contratti, ToS, privacy, GDPR
+    ├── people/                Team, ruoli, hiring, cultura
+    ├── customers/             Personas, account, feedback
+    │
+    ├── concepts/              Framework trasversali
+    ├── entities/              Persone/aziende/tool citati
+    ├── synthesis/             Analisi cross-dominio
+    └── presentations/         Slide MARP
+```
 
-| Document | Content |
-|----------|---------|
-| [01 — Vision & Scope](docs/01-vision-and-scope.md) | Product definition, users, principles, out of scope |
-| [02 — Architecture](docs/02-architecture.md) | System architecture, tech stack, data flow, patterns |
-| [03 — Database Schema](docs/03-database-schema.md) | All tables, columns, relationships, migrations |
-| [04 — API Reference](docs/04-api-reference.md) | Every endpoint with input/output contracts |
-| [05 — Scheduler Engine](docs/05-scheduler-engine.md) | Solver algorithm, hard constraints, soft scoring |
-| [06 — Frontend](docs/06-frontend.md) | React architecture, Builder wizard, Results pages |
-| [07 — Auth & Security](docs/07-auth-and-security.md) | JWT, RBAC, tenant isolation |
-| [08 — Deployment](docs/08-deployment.md) | Dev setup, Docker, production, env vars |
-| [09 — Roadmap & Changelog](docs/09-roadmap.md) | Milestones, backlog by domain, version history |
-| [10 — Agent Guide](docs/10-agent-guide.md) | Agent domains, responsibilities, file ownership |
-| [Plans](docs/plans/) | Implementation plans for upcoming features |
+## Da dove iniziare
 
-### Business Documentation (`business/`)
+- **Nuovo arrivato sul progetto** → [wiki/product/project-summary.md](wiki/product/project-summary.md)
+- **Mappa completa** → [wiki/index.md](wiki/index.md)
+- **Stato roadmap** → [wiki/product/roadmap.md](wiki/product/roadmap.md)
+- **Architettura tecnica** → [wiki/engineering/architecture.md](wiki/engineering/architecture.md)
+- **Personas e clienti** → [wiki/customers/personas.md](wiki/customers/personas.md)
+- **Modello di business** → [wiki/finance/business-model.md](wiki/finance/business-model.md)
 
-Strategy, identity, and operations — everything beyond code.
+## Source code
 
-| Document | Content |
-|----------|---------|
-| [01 — Brand & Identity](business/01-brand-identity.md) | Name, vision, mission, philosophy, positioning, pitch |
-| [02 — Business Model](business/02-business-model.md) | Revenue model, pricing tiers, KPIs, market analysis |
-| [03 — Go-to-Market](business/03-go-to-market.md) | GTM phases, marketing, partnerships, legal, roadmap |
-| [04 — Users & Personas](business/04-users-and-personas.md) | Target users, 4 personas, use cases, research gaps |
-| [05 — Team & Operations](business/05-team-and-operations.md) | Team, tools, process, operational needs |
+Repository codice prodotto: `C:/srv/SheetBoss` — Flask backend + React frontend.
+Questa repo contiene **solo documentazione**.
 
-## Current Status
+## Convenzioni
 
-| Milestone | Status | Description |
-|-----------|--------|-------------|
-| MVP0 | Done (2026-03-01) | Greedy solver, 10 hard+soft constraints, 78 tests |
-| MVP1 | In progress | Activity-based architecture, availability, results persistence |
-| MVP2 | Planned | RBAC enforcement, email notifications, frontend refactoring |
-| v1.0 | Future | CSV/ICS export, audit log, worker self-service |
-
-## Tech Stack
-
-- **Backend**: Flask 3.0, SQLAlchemy 2.0, Alembic, PostgreSQL 16
-- **Frontend**: React 18, Vite 5, Tailwind CSS
-- **Auth**: JWT Bearer (Flask-JWT-Extended)
-- **Solver**: Greedy deterministic (OR-Tools CP-SAT as future evolution)
-- **Container**: Docker Compose (db + backend + frontend + pgAdmin)
-
-## Key Numbers
-
-| Metric | Value |
-|--------|-------|
-| SQLAlchemy models | 22 |
-| Alembic migrations | 15 |
-| Hard constraints | 10 |
-| Soft features + penalties | 11 + 2 |
-| Multi-generation seeds | 300 (top 100 returned) |
-| Passing tests | 78 |
-| Builder sections | 7 |
-| Agent domains | 9 |
-
-## Source Code
-
-Repository: `C:/srv/SheetBoss` — Flask backend + React frontend monorepo.
-
-## Credentials (Dev)
-
-- **Login**: `admin@local.dev` / `admin123!`
-- **Ports**: Backend 8010, DB 5434, Frontend 3010 (dev) / 9010 (prod), pgAdmin 5050
+- Lingua contenuti: **italiano**. Termini tecnici, nomi prodotto, codice: inglese.
+- Frontmatter YAML obbligatorio in ogni `.md` di `wiki/`.
+- Wikilinks `[[nome-pagina]]` per i collegamenti interni.
+- Naming file `kebab-case.md`, date ISO `YYYY-MM-DD`.

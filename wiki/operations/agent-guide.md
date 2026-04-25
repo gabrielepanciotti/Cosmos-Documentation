@@ -1,3 +1,9 @@
+---
+tags: [operations, agents, ai, guide]
+created: 2026-04-25
+sources: ""
+---
+
 # 10 — Agent Guide
 
 This document defines agent domains for AI coding assistants working on SheetBoss. Each agent owns specific files and responsibilities. When modifying SheetBoss, identify which agent domain your task falls into and follow its constraints.

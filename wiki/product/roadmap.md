@@ -1,3 +1,9 @@
+---
+tags: [product, roadmap, milestones, changelog]
+created: 2026-04-25
+sources: ""
+---
+
 # 09 — Roadmap & Changelog
 
 ## Milestones

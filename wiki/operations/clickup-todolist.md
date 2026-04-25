@@ -1,3 +1,9 @@
+---
+tags: [operations, todo, clickup, planning]
+created: 2026-04-25
+sources: ""
+---
+
 # SheetBoss — ClickUp Todolist
 
 > Folder: **SheetBoss** (ID: `901515273343`)

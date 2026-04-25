@@ -3,15 +3,15 @@ tags: [meta, raw]
 created: 2026-04-25
 ---
 
-# /raw — Documenti originali
+# /raw — Allegati esterni ricevuti
 
-Cartella di **ingest grezzo**. Qui finiscono i documenti originali così come arrivano:
-PDF, ritagli web, screenshot, CSV, dump di chat, email esportate, trascrizioni.
+Cartella per **materiali esterni** ricevuti: PDF, screenshot, interviste, dump di chat, slide di competitor, email esportate, CSV.
+
+> **Nota di design**: questa NON è la cartella centrale del vault (come sarebbe in un vault Karpathy classico). La KB SheetBoss è **editoriale di prima parte**: la conoscenza viene scritta direttamente in `/wiki`. `/raw` ospita solo allegati che servono come fonte per pagine wiki specifiche.
 
 ## Regole
-- **NON modificare mai** i file in questa cartella. Sono la *single source of truth*.
-- I file qui dentro sono fonti per le pagine in `/wiki`. Le pagine wiki devono linkarli con `sources:` nel frontmatter.
-- Se un documento contiene errori, **non correggerli qui** — annota la correzione nella pagina wiki che ne deriva.
+- **NON modificare mai** i file qui dentro. Sono single source of truth per le citazioni.
+- Le pagine `/wiki` che derivano da un raw lo citano nel `sources:` del frontmatter: `sources: "[[../raw/2026-04-25_intervista-acme]]"`.
 
 ## Convenzione di naming
 `YYYY-MM-DD_descrizione-breve.ext` — la data è quella di **ingest**, non quella del documento.

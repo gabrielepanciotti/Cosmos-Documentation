@@ -1,3 +1,9 @@
+---
+tags: [engineering, solver, scheduling, cp-sat, constraints]
+created: 2026-04-25
+sources: ""
+---
+
 # 05 — Scheduler Engine
 
 Reference code: `backend/app/solver/engine.py` + `backend/app/services/scheduler_service.py`

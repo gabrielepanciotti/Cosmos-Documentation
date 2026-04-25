@@ -1,3 +1,9 @@
+---
+tags: [engineering, architecture, stack, patterns]
+created: 2026-04-25
+sources: ""
+---
+
 # 02 — Architecture
 
 ## Overview

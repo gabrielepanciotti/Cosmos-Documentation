@@ -1,3 +1,9 @@
+---
+tags: [engineering, deployment, docker, infrastructure]
+created: 2026-04-25
+sources: ""
+---
+
 # 08 — Deployment
 
 ## Prerequisites

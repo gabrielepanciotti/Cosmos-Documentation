@@ -1,3 +1,9 @@
+---
+tags: [product, plans, builder, redesign]
+created: 2026-03-15
+sources: ""
+---
+
 # Builder Redesign Implementation Plan
 
 **Goal**: Unify Builder sections with [dropdown][+][pencil] preset selectors, improve timeline navigation, add KPI badges, and implement default drafts per activity.

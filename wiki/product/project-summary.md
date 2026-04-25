@@ -1,3 +1,9 @@
+---
+tags: [product, summary, overview, llm-context]
+created: 2026-04-25
+sources: ""
+---
+
 # SheetBoss — Riassunto Progetto (per consultazione LLM esterni)
 
 ## Cos'è

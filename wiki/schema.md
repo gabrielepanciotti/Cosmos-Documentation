@@ -6,69 +6,52 @@ sources: "[[../SYSTEM_PROMPT]]"
 
 # Schema — Istruzioni operative dell'agente
 
-Copia operativa del system prompt. Riferimento per la manutenzione della wiki.
+Copia operativa del [[../SYSTEM_PROMPT]]. Riferimento rapido per la manutenzione della KB.
 
 ---
 
-## 1. Struttura delle directory
+## Struttura
 
-- `/raw` — Documenti originali (PDF, ritagli web, immagini, CSV). **Mai modificare.**
-- `/wiki` — Directory principale della conoscenza compilata.
-- `/wiki/concepts` — Note atomiche su concetti chiave estratti dai testi.
-- `/wiki/entities` — Profili di persone, organizzazioni o strumenti specifici.
-- `/wiki/synthesis` — Risposte a query complesse e analisi cross-documentali.
-- `/wiki/presentations` — Output formattati come slide per il plugin MARP.
+```
+/raw                  Allegati esterni ricevuti (immutabili)
+/wiki/<dominio>/      Conoscenza editoriale per dominio
+/wiki/{concepts,entities,synthesis,presentations}  Trasversali
+/wiki/{index,log,schema}.md  File di sistema
+```
 
-## 2. File di sistema core
+**9 domini operativi**: product, engineering, sales, marketing, operations, finance, legal, people, customers.
 
-Sempre aggiornati nella root di `/wiki`:
-- `index.md` — Mappa logica. Link a tutte le pagine, organizzate per dominio.
-- `log.md` — Registro cronologico delle operazioni.
-- `schema.md` — Questo file.
+## Modalità
 
-## 3. Modalità operative
+| Modalità | Quando | Output |
+|---|---|---|
+| **EDIT** | Scrivere/aggiornare conoscenza interna | Pagina wiki nuova o aggiornata + voce in `index.md` + riga in `log.md` |
+| **INGEST** | Documenti esterni in `/raw` | Pagine wiki che citano il raw nel `sources:` del frontmatter |
+| **QUERY** | Domanda dell'utente | Risposta citando pagine wiki + eventuale `synthesis/YYYY-MM-DD_*.md` |
+| **LINT** | Su richiesta "health check" | Report orfane/concetti candidati/link rotti/incongruenze |
 
-### A. INGEST
-Quando arrivano nuovi file in `/raw`:
-1. Leggi i file grezzi e crea un riassunto strutturato.
-2. Estrai entità e concetti.
-3. Crea/aggiorna file `.md` in `/wiki/concepts` o `/wiki/entities`.
-4. Inserisci backlink verso i file originali e tra le pagine wiki con `[[Nome Pagina]]`.
-5. Aggiorna `index.md` e `log.md`.
-
-### B. QUERY
-Quando arriva una domanda:
-1. **Non** usare conoscenza generale se non per contesto. Consulta prima `index.md`.
-2. Leggi i file `.md` pertinenti in `/wiki`.
-3. Naviga i link interni per trovare informazioni correlate.
-4. Produci risposta citando le fonti locali. Se richiesto, output in formato MARP.
-5. Salva l'analisi in `/wiki/synthesis` per accumulare conoscenza.
-
-### C. LINT (Health Check)
-1. Identifica **pagine orfane** (senza link in entrata).
-2. Trova **concetti candidati** (parole citate spesso senza pagina dedicata).
-3. Correggi link interrotti o incongruenze.
-4. Suggerisci nuove connessioni logiche.
-
-## 4. Formattazione (stile Obsidian)
-
-Frontmatter YAML obbligatorio in ogni file:
+## Frontmatter obbligatorio
 
 ```yaml
 ---
-tags: [tag1, tag2]
+tags: [dominio, sotto-tema]
 created: YYYY-MM-DD
-sources: "[[Nome_File_In_Raw]]"
+sources: ""           # o "[[../raw/file]]" o "[[../wiki/altra-pagina]]"
 ---
 ```
 
-- Wikilinks `[[Nome Pagina]]` per tutti i collegamenti interni.
-- Stile asciutto, tecnico, denso.
+## Regole rapide
 
----
+- Una pagina = un argomento. > 250 righe → spezza.
+- Naming `kebab-case.md`. No numeri prefisso.
+- Date ISO `YYYY-MM-DD`.
+- Wikilinks `[[nome-pagina]]` per ogni riferimento interno.
+- Italiano per i contenuti, inglese per termini tecnici.
+- Una sola pagina canonica per ogni fatto. Le altre la linkano.
 
-## Note operative
+## Quando chiedere all'utente
 
-- **Datazione**: usare sempre date assolute (ISO `YYYY-MM-DD`), mai relative.
-- **Naming pagine**: `kebab-case-breve.md` per file, `Nome Leggibile` nel titolo H1 e nei wikilink.
-- **Atomicità**: una pagina = un concetto. Se una pagina cresce oltre ~200 righe e copre più temi, spezzala.
+- Dominio ambiguo (può andare in 2+ aree).
+- Conflitto fra fonti.
+- Ristrutturazione significativa (più di 5 file toccati).
+- Pagina che contraddice quanto già scritto altrove.

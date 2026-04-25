@@ -1,3 +1,9 @@
+---
+tags: [engineering, auth, security, jwt, rbac]
+created: 2026-04-25
+sources: ""
+---
+
 # 07 — Auth & Security
 
 ## Current Implementation

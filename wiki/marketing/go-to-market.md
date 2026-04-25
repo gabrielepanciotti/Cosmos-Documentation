@@ -1,3 +1,9 @@
+---
+tags: [marketing, gtm, launch, channels, partnerships]
+created: 2026-04-25
+sources: ""
+---
+
 # Go-to-Market Strategy
 
 ## Target Market

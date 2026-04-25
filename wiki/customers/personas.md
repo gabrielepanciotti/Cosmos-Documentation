@@ -1,3 +1,9 @@
+---
+tags: [customers, personas, users, segments]
+created: 2026-04-25
+sources: ""
+---
+
 # Users & Personas
 
 ## User Roles (System)
