@@ -30,9 +30,19 @@
               "icon": "lucide-file",
               "title": "SYSTEM_PROMPT"
             }
+          },
+          {
+            "id": "824c7eff33cd2f79",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Nuova scheda"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -105,7 +115,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "SYSTEM_PROMPT.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -115,7 +124,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Riferimenti a SYSTEM_PROMPT"
+              "title": "Riferimenti"
             }
           },
           {
@@ -124,12 +133,11 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "SYSTEM_PROMPT.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Collegamenti in uscita da SYSTEM_PROMPT"
+              "title": "Collegamenti in uscita"
             }
           },
           {
@@ -167,13 +175,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "SYSTEM_PROMPT.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Struttura di SYSTEM_PROMPT"
+              "title": "Struttura"
             }
           }
         ]
@@ -194,8 +201,9 @@
       "bases:Crea nuova Base": false
     }
   },
-  "active": "4dfe910158733ffc",
+  "active": "824c7eff33cd2f79",
   "lastOpenFiles": [
+    "SYSTEM_PROMPT.md",
     "README.md.tmp.34784.1777135342000",
     "wiki/synthesis/README.md",
     "wiki/log.md.tmp.34784.1777135336128",
