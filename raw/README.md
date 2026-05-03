@@ -7,7 +7,7 @@ created: 2026-04-25
 
 Cartella per **materiali esterni** ricevuti: PDF, screenshot, interviste, dump di chat, slide di competitor, email esportate, CSV.
 
-> **Nota di design**: questa NON è la cartella centrale del vault (come sarebbe in un vault Karpathy classico). La KB SheetBoss è **editoriale di prima parte**: la conoscenza viene scritta direttamente in `/wiki`. `/raw` ospita solo allegati che servono come fonte per pagine wiki specifiche.
+> **Nota di design**: questa NON è la cartella centrale del vault (come sarebbe in un vault Karpathy classico). La KB Cosmos è **editoriale di prima parte**: la conoscenza viene scritta direttamente in `/wiki`. `/raw` ospita solo allegati che servono come fonte per pagine wiki specifiche.
 
 ## Regole
 - **NON modificare mai** i file qui dentro. Sono single source of truth per le citazioni.

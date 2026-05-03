@@ -8,7 +8,7 @@ sources: ""
 
 Questa cartella documenta **come si lavora con Claude su questo vault**: skill custom, plugin Obsidian utili per la wiki SaaS, e flussi operativi tipici.
 
-Non contiene conoscenza editoriale di SheetBoss (quella sta in `wiki/`). È meta-documentazione.
+Non contiene conoscenza editoriale di Cosmos (quella sta in `wiki/`). È meta-documentazione.
 
 ## File
 

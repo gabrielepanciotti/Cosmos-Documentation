@@ -4,9 +4,9 @@ created: 2026-04-26
 sources: ""
 ---
 
-# SheetBoss — Riassunto Progetto
+# Cosmos — Riassunto Progetto
 
-> **Documento di onboarding**: prima lettura per chiunque entri nel contesto SheetBoss (nuovo team member, advisor, investitore, agente AI esterno).
+> **Documento di onboarding**: prima lettura per chiunque entri nel contesto Cosmos (nuovo team member, advisor, investitore, agente AI esterno).
 
 ---
 
@@ -20,13 +20,13 @@ sources: ""
 
 ## Posizionamento
 
-### Cosa SheetBoss È
+### Cosa Cosmos È
 - Motore di **ottimizzazione/decisione** basato su vincoli
 - Sistema con report "**proof-like**" (dimostra cosa è stato rispettato e cosa ottimizzato)
 - Compliance **CCNL nativa** integrata nel solver (non layer separato)
 - Layer **AI conversazionale** ("sposta Marco a sabato sera")
 
-### Cosa SheetBoss NON È
+### Cosa Cosmos NON È
 - Non è "Excel sul web"
 - Non è un generatore AI random senza vincoli
 - Non è payroll / HR system completo (in MVP)
@@ -154,7 +154,7 @@ sources: ""
 
 (Dettaglio: [[../legal/company-setup]].)
 
-- **SheetBoss** è progetto **indipendente**. Nessun riferimento o ownership con altre società del founder.
+- **Cosmos** è progetto **indipendente**. Nessun riferimento o ownership con altre società del founder.
 - Forma giuridica: **DA DECIDERE** (probabile SRL innovativa)
 - Sede: **DA DECIDERE** (impatta accesso a bandi territoriali)
 - Marchio: **DA REGISTRARE** (probabile rebrand: candidati `Cosmos`, `SolveShift`)
@@ -164,7 +164,7 @@ sources: ""
 
 ## Naming — open question
 
-> **Status**: il nome **"SheetBoss"** è un'evoluzione di "Workshift Manager / Worksheet Manager / Shift Manager". Probabile **rebrand** prima del launch.
+> **Status**: il nome **"Cosmos"** è un'evoluzione di "Workshift Manager / Worksheet Manager / Shift Manager". Probabile **rebrand** prima del launch.
 
 **Candidati attuali**: `Cosmos`, `SolveShift`.
 
@@ -182,7 +182,7 @@ Vedi [[../legal/trademark]] per dettaglio.
 
 ## Pitch (1 frase)
 
-> "SheetBoss è un sistema per pianificare turni in contesti complessi (festival, eventi, alta stagione hospitality, security): inserisci lavoratori, disponibilità e regole — genera uno schedule ottimizzato e consegna un report che dimostra che gli hard constraint (compresi quelli CCNL) sono rispettati e le preferenze soft ottimizzate."
+> "Cosmos è un sistema per pianificare turni in contesti complessi (festival, eventi, alta stagione hospitality, security): inserisci lavoratori, disponibilità e regole — genera uno schedule ottimizzato e consegna un report che dimostra che gli hard constraint (compresi quelli CCNL) sono rispettati e le preferenze soft ottimizzate."
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: sync-from-pm
-description: Use when the user wants to sync ClickUp tasks into the SheetBoss vault as wiki notes, or update the wiki todolist from ClickUp. Triggers on "sincronizza con ClickUp", "porta su le issue di ClickUp", "aggiorna todolist da ClickUp", "sync PM tool", "importa task da ClickUp". Usa l'MCP ClickUp già configurato globalmente (mcp__claude_ai_ClickUp__*). Aggiorna wiki/operations/clickup-todolist.md (canonica per todolist) e crea pagine collegate in wiki/product/plans/ se task ClickUp ha scope di feature spec.
+description: Use when the user wants to sync ClickUp tasks into the Cosmos vault as wiki notes, or update the wiki todolist from ClickUp. Triggers on "sincronizza con ClickUp", "porta su le issue di ClickUp", "aggiorna todolist da ClickUp", "sync PM tool", "importa task da ClickUp". Usa l'MCP ClickUp già configurato globalmente (mcp__claude_ai_ClickUp__*). Aggiorna wiki/operations/clickup-todolist.md (canonica per todolist) e crea pagine collegate in wiki/product/plans/ se task ClickUp ha scope di feature spec.
 ---
 
 # sync-from-pm — Sincronizza con ClickUp
@@ -35,7 +35,7 @@ Chiedi all'utente in un solo turno se non specificato:
 
 Default safe se utente dice "fai tu":
 - Direzione: `pull`
-- Scope: lista principale del workspace SheetBoss
+- Scope: lista principale del workspace Cosmos
 - Crea solo aggiornamento di `clickup-todolist.md`. Non creare plans senza conferma.
 
 ### 2. Leggere lo stato attuale del vault

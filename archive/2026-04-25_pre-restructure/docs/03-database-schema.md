@@ -1,6 +1,6 @@
 # 03 — Database Schema
 
-**Engine**: PostgreSQL 16 | **DB**: sheetboss_dev | **User**: sheetboss | **Port**: 5434
+**Engine**: PostgreSQL 16 | **DB**: cosmos_dev | **User**: cosmos | **Port**: 5434
 **ORM**: SQLAlchemy 2.0 | **Migrations**: Alembic (15 versions, 2 duplicate legacy)
 
 All tables: UUID PK, `created_at`/`updated_at`, multi-tenant via `tenant_id`.

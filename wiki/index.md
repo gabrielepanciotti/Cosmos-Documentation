@@ -5,7 +5,7 @@ updated: 2026-05-03
 sources: ""
 ---
 
-# Index — Mappa della Knowledge Base SheetBoss
+# Index — Mappa della Knowledge Base Cosmos
 
 Mappa navigabile per dominio. Aggiornata a ogni EDIT/INGEST.
 

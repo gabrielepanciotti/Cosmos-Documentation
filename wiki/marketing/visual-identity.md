@@ -105,7 +105,7 @@ Possibili direzioni:
 
 - Stile **lineare 1.5px** (Heroicons, Lucide, Tabler)
 - Coerente con design system Tailwind
-- Custom icons solo per concept SheetBoss-specific (es. icona "constraint", icona "explainability")
+- Custom icons solo per concept Cosmos-specific (es. icona "constraint", icona "explainability")
 
 ---
 

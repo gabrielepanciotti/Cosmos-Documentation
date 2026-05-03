@@ -12,7 +12,7 @@ sources: ""
 
 ## Executive summary
 
-**SheetBoss** è una piattaforma SaaS B2B che genera schedule di lavoro ottimizzati per contesti complessi (festival, eventi multi-giorno, hospitality stagionale, security 24/7). Il differenziatore è un **solver constraint-based deterministico** con compliance CCNL nativa e layer conversazionale AI.
+**Cosmos** è una piattaforma SaaS B2B che genera schedule di lavoro ottimizzati per contesti complessi (festival, eventi multi-giorno, hospitality stagionale, security 24/7). Il differenziatore è un **solver constraint-based deterministico** con compliance CCNL nativa e layer conversazionale AI.
 
 - **Mercato**: PMI italiane in ristorazione, hospitality, retail, security, eventi (TAM stimato Italia: ~€80M/anno; SAM iniziale: ~€8M).
 - **Modello**: SaaS subscription per tenant (3 tier: €25/€45/€150 mese DRAFT) + add-on enterprise + partner program CdL.
@@ -88,7 +88,7 @@ Realistic target:
 
 ### Competitor diretti
 
-| Player | Forza | Debolezza | Differenziale SheetBoss |
+| Player | Forza | Debolezza | Differenziale Cosmos |
 |---|---|---|---|
 | **Deputy** | Brand globale, UX | Generic US-centric, no CCNL | Compliance CCNL nativa |
 | **When I Work** | Mass market, free tier | Basic, no optimization | Solver constraint-based |
@@ -103,7 +103,7 @@ Realistic target:
 - **WhatsApp** + agenda cartacea (microimprese)
 - **TeamSystem / Zucchetti scheduling modules** (legacy, costosi, lenti)
 
-### Differenziatori chiave SheetBoss
+### Differenziatori chiave Cosmos
 
 1. **CCNL-aware solver** (nessuno dei competitor lo fa nativamente in Italia)
 2. **Explainability AI** (nessuno lo fa)
@@ -230,7 +230,7 @@ Vedi [[../marketing/go-to-market]] per posizionamento dettagliato.
 
 ## Pitch sintetico (1 paragrafo)
 
-> SheetBoss è una piattaforma SaaS che genera automaticamente schedule di lavoro ottimizzati per le PMI italiane in settori ad alto turnover (ristorazione, hospitality, security, eventi). A differenza dei competitor generici (Deputy, When I Work) o legacy (Zucchetti), abbiamo un solver constraint-based con compliance CCNL nativa e un layer AI conversazionale che rende lo scheduling immediato. Modello SaaS per tenant (€25-150/mese), launch Q3 2026, con un mercato italiano di ~€80M/anno e un partner program esclusivo con i Consulenti del Lavoro che azzera il CAC.
+> Cosmos è una piattaforma SaaS che genera automaticamente schedule di lavoro ottimizzati per le PMI italiane in settori ad alto turnover (ristorazione, hospitality, security, eventi). A differenza dei competitor generici (Deputy, When I Work) o legacy (Zucchetti), abbiamo un solver constraint-based con compliance CCNL nativa e un layer AI conversazionale che rende lo scheduling immediato. Modello SaaS per tenant (€25-150/mese), launch Q3 2026, con un mercato italiano di ~€80M/anno e un partner program esclusivo con i Consulenti del Lavoro che azzera il CAC.
 
 ---
 

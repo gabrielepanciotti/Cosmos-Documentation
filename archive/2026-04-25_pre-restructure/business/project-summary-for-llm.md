@@ -1,4 +1,4 @@
-# SheetBoss — Riassunto Progetto (per consultazione LLM esterni)
+# Cosmos — Riassunto Progetto (per consultazione LLM esterni)
 
 ## Cos'è
 **SaaS multi-tenant per la generazione automatica di turni di lavoro ottimizzati** in contesti complessi e irregolari: festival multi-giorno, eventi con turni notturni, alta stagione hospitality, staff temporaneo, troupe di produzione.
@@ -63,9 +63,9 @@
 - **Competitors di riferimento**: Deputy, When I Work, Sling, Humanity, Planday — nessuna analisi di mercato formale ancora condotta
 
 ## Pitch (1 frase)
-> "SheetBoss è un sistema per pianificare turni in contesti complessi (festival, eventi, alta stagione): inserisci lavoratori, disponibilità e regole — genera uno schedule ottimizzato e consegna un report che dimostra che gli hard constraint sono rispettati e le preferenze soft ottimizzate."
+> "Cosmos è un sistema per pianificare turni in contesti complessi (festival, eventi, alta stagione): inserisci lavoratori, disponibilità e regole — genera uno schedule ottimizzato e consegna un report che dimostra che gli hard constraint sono rispettati e le preferenze soft ottimizzate."
 
 ## Domanda specifica per il naming
-Il nome attuale **SheetBoss** è un'evoluzione di "Workshift Manager / Worksheet Manager / Shift Manager". Nessuna alternativa è stata finalizzata. Il prodotto è ancora pre-launch (no clienti paganti, no brand awareness consolidata). Il rebrand è ancora a basso costo.
+Il nome attuale **Cosmos** è un'evoluzione di "Workshift Manager / Worksheet Manager / Shift Manager". Nessuna alternativa è stata finalizzata. Il prodotto è ancora pre-launch (no clienti paganti, no brand awareness consolidata). Il rebrand è ancora a basso costo.
 
-**Domanda da porre all'LLM**: il nome "SheetBoss" è adeguato per un SaaS B2B di scheduling AI-driven rivolto a event ops, HR hospitality e role supervisor? Quali alternative migliori suggerisci considerando: (a) chiarezza del dominio scheduling/turni, (b) percezione enterprise vs casual, (c) confusione potenziale con tool spreadsheet, (d) appeal mercato italiano + EU, (e) brandability e disponibilità domini?
+**Domanda da porre all'LLM**: il nome "Cosmos" è adeguato per un SaaS B2B di scheduling AI-driven rivolto a event ops, HR hospitality e role supervisor? Quali alternative migliori suggerisci considerando: (a) chiarezza del dominio scheduling/turni, (b) percezione enterprise vs casual, (c) confusione potenziale con tool spreadsheet, (d) appeal mercato italiano + EU, (e) brandability e disponibilità domini?

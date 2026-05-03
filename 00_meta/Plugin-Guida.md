@@ -42,7 +42,7 @@ Questi coprono già il 70% del workflow.
 
 ### 3. Dataview (autore: blacksmithgu)
 
-**Perché**: trasforma il vault in un database queryable. Casi d'uso reali per SheetBoss:
+**Perché**: trasforma il vault in un database queryable. Casi d'uso reali per Cosmos:
 - Dashboard di tutti i plan per status/owner/target_release.
 - Lista ADR con status `proposed` (decisioni dimenticate).
 - Tutti i postmortem ordinati per severity.

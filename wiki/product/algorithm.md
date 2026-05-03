@@ -4,7 +4,7 @@ created: 2026-04-26
 sources: "[[../engineering/scheduler-engine]]"
 ---
 
-# Algoritmo SheetBoss — Descrizione Divulgativa
+# Algoritmo Cosmos — Descrizione Divulgativa
 
 > **Versione divulgativa** dell'algoritmo, pensata per: pitch a investitori, presentazioni clienti, marketing, brevetti software, materiale legale (registrazione SIAE, claim differenziatore).
 >
@@ -36,7 +36,7 @@ Generare uno schedule manualmente per questi numeri richiede **ore o giorni**. G
 
 ---
 
-## L'approccio SheetBoss
+## L'approccio Cosmos
 
 ### 1. Constraint Programming
 
@@ -168,7 +168,7 @@ Sopra il solver c'è un layer NLP (Claude API) che:
 
 ## Vantaggi misurabili
 
-| Metrica | Stato attuale (manuale) | Con SheetBoss | Improvement |
+| Metrica | Stato attuale (manuale) | Con Cosmos | Improvement |
 |---|---|---|---|
 | Tempo generazione schedule (50 worker, 7 giorni) | 2-4 ore manuali | < 30 secondi (300 seed) | **240x-480x** |
 | Coverage rate | 85-95% (dipende da abilità manager) | > 95% garantito | +5-10pp |
@@ -194,7 +194,7 @@ Sopra il solver c'è un layer NLP (Claude API) che:
 
 ## Perché non è copiabile facilmente (moat tecnico)
 
-Il moat di SheetBoss non è **una formula segreta**. La constraint programming è disciplina pubblica e accademica.
+Il moat di Cosmos non è **una formula segreta**. La constraint programming è disciplina pubblica e accademica.
 
 Il moat è:
 

@@ -48,7 +48,7 @@ Procedure passo-passo per le situazioni più frequenti gestite da questa wiki. O
 **Quando**: c'è stato un incidente in produzione (downtime, data corruption, security event).
 
 **Procedura immediate (sul momento)**:
-1. Risolvi l'incidente (questa wiki non aiuta nella mitigazione live — il codice vive in `C:/srv/SheetBoss`).
+1. Risolvi l'incidente (questa wiki non aiuta nella mitigazione live — il codice vive in `C:/srv/Cosmos`).
 2. Annota timeline grezza: ora inizio, ora fine, cosa hai fatto. Anche su un foglio.
 
 **Procedura post-mortem (entro 48h)**:
@@ -171,7 +171,7 @@ Procedure passo-passo per le situazioni più frequenti gestite da questa wiki. O
 
 - **Linear/Jira**: solo se migri da ClickUp.
 - **Notion**: NO, sostituirebbe Obsidian.
-- **GitHub Issues** (per il codice in `C:/srv/SheetBoss`): tracciato lì, non qui. La wiki è doc, non issue tracker.
+- **GitHub Issues** (per il codice in `C:/srv/Cosmos`): tracciato lì, non qui. La wiki è doc, non issue tracker.
 - **Stripe/Recurly** (quando avrai billing): sync customer profile + MRR via MCP custom (skill futura).
 - **Sentry/observability** (quando avrai prod): incident creation automatica → kick-off skill `postmortem-writer`.
 

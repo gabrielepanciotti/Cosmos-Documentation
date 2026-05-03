@@ -6,7 +6,7 @@ sources: ""
 
 # Iscrizione Startup Innovativa
 
-> **Decisione presa**: SheetBoss si iscriverà al **registro startup innovative** (sezione speciale del Registro Imprese, gestita dal MIMIT).
+> **Decisione presa**: Cosmos si iscriverà al **registro startup innovative** (sezione speciale del Registro Imprese, gestita dal MIMIT).
 
 Status: **PIANIFICATA**, da eseguire dopo costituzione società.
 
@@ -34,13 +34,13 @@ Una società può registrarsi come startup innovativa se:
 
 Devi soddisfare **almeno uno** di questi 3 criteri:
 
-| Criterio | Descrizione | SheetBoss |
+| Criterio | Descrizione | Cosmos |
 |---|---|---|
 | **R&D ≥ 15%** | Spese di R&S ≥ 15% del maggiore tra valore della produzione e costi totali | ✅ Facilmente raggiungibile per software house |
 | **Personale qualificato ≥ 1/3** | Almeno 1/3 dei dipendenti/collaboratori PhD o ricercatori, oppure 2/3 con laurea magistrale | ⚠️ Da valutare al momento del primo hire |
 | **Titolarità privativa** | Titolarità o licenza esclusiva di brevetto / privativa industriale / software registrato SIAE | ✅ **Strategia consigliata**: registrazione software al SIAE (semplice, costo basso) |
 
-> **Strategia raccomandata**: registrare il software SheetBoss al **registro pubblico speciale per il software** della SIAE (Società Italiana Autori ed Editori). Costo ~€100, soddisfa il requisito senza dover dimostrare R&D % o personale.
+> **Strategia raccomandata**: registrare il software Cosmos al **registro pubblico speciale per il software** della SIAE (Società Italiana Autori ed Editori). Costo ~€100, soddisfa il requisito senza dover dimostrare R&D % o personale.
 
 ---
 
@@ -53,7 +53,7 @@ Chi investe in startup innovative può detrarre dall'IRPEF/IRES:
 - **50%** dell'investimento se startup PMI innovativa o investe in regime "de minimis"
 - Tetto: €1M/anno per persona fisica, €1.8M/anno per società
 
-→ **Vantaggio competitivo**: rende SheetBoss più appetibile per angel investor.
+→ **Vantaggio competitivo**: rende Cosmos più appetibile per angel investor.
 
 ### 2. Esenzione imposta di registro
 
@@ -84,7 +84,7 @@ Accesso al bando **Smart&Start Italia** (Invitalia) → mutui agevolati a tasso 
 
 ### 8. Visto startup
 
-Possibilità di chiedere "Italia Startup Visa" per founder extra-UE (non rilevante per SheetBoss).
+Possibilità di chiedere "Italia Startup Visa" per founder extra-UE (non rilevante per Cosmos).
 
 ### 9. Esonero contributi camerali
 
@@ -134,11 +134,11 @@ Requisiti aggiuntivi PMI innovativa:
 - Bilancio certificato
 - Almeno uno tra: R&D ≥ 3%, personale qualificato, brevetto/privativa
 
-Per SheetBoss → da pianificare entro 4° anno se si vuole continuità.
+Per Cosmos → da pianificare entro 4° anno se si vuole continuità.
 
 ---
 
-## Roadmap iscrizione SheetBoss
+## Roadmap iscrizione Cosmos
 
 | Step | Tempistica | Owner | Status |
 |---|---|---|---|

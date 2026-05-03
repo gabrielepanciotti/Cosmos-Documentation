@@ -1,11 +1,11 @@
 ---
 name: feature-spec-capture
-description: Use when the user wants to write a feature spec, plan, or RFC for SheetBoss. Triggers on "scrivi spec per X", "feature spec X", "piano per Y", "nuova feature Z", "RFC su X", "plan per Y". Crea una nota in wiki/product/plans/ con naming YYYY-MM-DD-titolo.md, frontmatter completo (status, owner opzionale, target_release opzionale), sezioni standard editoriali (Goal, Architecture, Tasks, Open Questions, Out of Scope, Risks), wikilinks verso pagine product/engineering rilevanti. Aggiorna index.md e log.md.
+description: Use when the user wants to write a feature spec, plan, or RFC for Cosmos. Triggers on "scrivi spec per X", "feature spec X", "piano per Y", "nuova feature Z", "RFC su X", "plan per Y". Crea una nota in wiki/product/plans/ con naming YYYY-MM-DD-titolo.md, frontmatter completo (status, owner opzionale, target_release opzionale), sezioni standard editoriali (Goal, Architecture, Tasks, Open Questions, Out of Scope, Risks), wikilinks verso pagine product/engineering rilevanti. Aggiorna index.md e log.md.
 ---
 
 # feature-spec-capture — Plan/spec di feature
 
-Crea un nuovo plan/feature spec per SheetBoss seguendo la convenzione esistente in `wiki/product/plans/`.
+Crea un nuovo plan/feature spec per Cosmos seguendo la convenzione esistente in `wiki/product/plans/`.
 
 ## Quando partire
 

@@ -6,7 +6,7 @@ sources: ""
 
 # Personas e Segmenti Cliente
 
-I clienti SheetBoss sono **PMI italiane in settori ad alto turnover orario** dove la pianificazione dei turni è complessa e il costo del lavoro è una percentuale significativa del fatturato (12-35%).
+I clienti Cosmos sono **PMI italiane in settori ad alto turnover orario** dove la pianificazione dei turni è complessa e il costo del lavoro è una percentuale significativa del fatturato (12-35%).
 
 ---
 
@@ -35,13 +35,13 @@ I clienti SheetBoss sono **PMI italiane in settori ad alto turnover orario** dov
 - ❌ Aziende > 500 dipendenti (incumbent legacy: Zucchetti, SAP SuccessFactors)
 - ❌ Settore pubblico (procurement complesso, ciclo lungo)
 - ❌ Sanità ospedaliera (regolamentazione specifica, troppo complessa per MVP)
-- ❌ Manifattura pesante (CCNL Metalmeccanico = mercato grande ma SheetBoss non posizionato lì in Y1)
+- ❌ Manifattura pesante (CCNL Metalmeccanico = mercato grande ma Cosmos non posizionato lì in Y1)
 
 ---
 
 ## Ideal Customer Profile (ICP)
 
-Il cliente ideale per SheetBoss ha **tutti** questi criteri:
+Il cliente ideale per Cosmos ha **tutti** questi criteri:
 
 | Criterio | Range | Perché |
 |---|---|---|
@@ -144,7 +144,7 @@ Il cliente ideale per SheetBoss ha **tutti** questi criteri:
 | **Settore** | Servizi professionali |
 | **Obiettivo** | Ridurre l'attrito di gestione paghe per i suoi clienti, offrire valore aggiunto, generare revenue ricorrente |
 | **Pain points** | Riceve dati schedule in formati incompatibili dai clienti, deve ri-elaborare manualmente per Zucchetti/TeamSystem, non ha visibilità real-time su anomalie compliance dei clienti |
-| **Scenario** | Adotta SheetBoss come **partner** ([[../sales/partner-program]]). Console multi-tenant per vedere tutti i suoi clienti. Riceve revenue share 15-20% sulle subscription. Onboarda clienti con il suo brand. |
+| **Scenario** | Adotta Cosmos come **partner** ([[../sales/partner-program]]). Console multi-tenant per vedere tutti i suoi clienti. Riceve revenue share 15-20% sulle subscription. Onboarda clienti con il suo brand. |
 | **Success metric** | 5-15 clienti onboarded, riduzione 50% tempo elaborazione paghe, revenue passivo €500-3000/mese |
 | **Plan probabile** | **Console gratuita** + revenue share su clienti |
 | **Decisore** | Decisore per sé + influencer fortissimo per i suoi clienti |
@@ -157,32 +157,32 @@ Il cliente ideale per SheetBoss ha **tutti** questi criteri:
 ### UC1 — Festival multi-giorno con turni notturni
 **Contesto**: festival musicale outdoor di 3 giorni, 60 lavoratori, 10 ruoli.
 **Complessità**: turni notturni che attraversano la mezzanotte, staffing variabile per giorno/ora, lavoratori temporanei con disponibilità limitate.
-**Valore SheetBoss**: gestione automatica turni notturni, enforcement constraint, esplorazione multi-generazione per soluzione migliore.
+**Valore Cosmos**: gestione automatica turni notturni, enforcement constraint, esplorazione multi-generazione per soluzione migliore.
 
 ### UC2 — Schedule settimanale alta stagione hospitality
 **Contesto**: catena alberghiera estiva, 40 staff, rotazione settimanale.
 **Complessità**: bilanciamento weekend, limiti turni notturni, riposo minimo, part-time con minimi ore.
-**Valore SheetBoss**: pattern ricorrenti, ottimizzazione fairness, automazione vincoli CCNL.
+**Valore Cosmos**: pattern ricorrenti, ottimizzazione fairness, automazione vincoli CCNL.
 
 ### UC3 — What-if comparison di pesi
 **Contesto**: manager vuole confrontare "massimizza fairness" vs "massimizza skill match".
 **Complessità**: stessi dati input, pesi diversi.
-**Valore SheetBoss**: preset system, multi-generation comparison, metriche side-by-side.
+**Valore Cosmos**: preset system, multi-generation comparison, metriche side-by-side.
 
 ### UC4 — Conflict resolution post-pubblicazione
 **Contesto**: lavoratore comunica malattia 2 giorni prima dell'evento, schedule già pubblicato.
 **Complessità**: rigenerazione con disponibilità aggiornata senza ripartire da zero.
-**Valore SheetBoss**: draft preserva configurazione, regenerazione con singolo cambio, sostituzione schedule pubblicato.
+**Valore Cosmos**: draft preserva configurazione, regenerazione con singolo cambio, sostituzione schedule pubblicato.
 
 ### UC5 — Conformità CCNL su catena multi-venue
 **Contesto**: gruppo alberghiero con 3 hotel, 80 dipendenti, audit annuale.
 **Complessità**: tracciamento ore rolling, verifica riposo 11h cross-venue, export per audit.
-**Valore SheetBoss**: audit trail immutabile, alert real-time violazioni, export verso CdL.
+**Valore Cosmos**: audit trail immutabile, alert real-time violazioni, export verso CdL.
 
 ### UC6 — Onboarding nuovo cliente via Consulente del Lavoro
-**Contesto**: ristorante 12 dipendenti, il commercialista raccomanda SheetBoss.
+**Contesto**: ristorante 12 dipendenti, il commercialista raccomanda Cosmos.
 **Complessità**: setup veloce, integrazione paghe, training minimo.
-**Valore SheetBoss**: onboarding wizard, console CdL per supporto, export Zucchetti out-of-the-box.
+**Valore Cosmos**: onboarding wizard, console CdL per supporto, export Zucchetti out-of-the-box.
 
 ---
 

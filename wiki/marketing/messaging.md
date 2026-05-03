@@ -18,7 +18,7 @@ Per uso interno (sales playbook, brief partner, training):
 
 > **Per** PMI italiane (10-50 dipendenti) **in ristorazione, hospitality, security, eventi**
 > **che lottano** con la pianificazione manuale dei turni e il rischio di violazioni CCNL,
-> **SheetBoss è** un SaaS di scheduling AI-driven
+> **Cosmos è** un SaaS di scheduling AI-driven
 > **che** genera schedule ottimizzati con compliance CCNL nativa e explainability,
 > **a differenza** dei tool generici (Deputy, When I Work) o legacy (Zucchetti scheduling),
 > **che** non parlano italiano, non conoscono il CCNL, e non spiegano le decisioni dell'AI.
@@ -66,7 +66,7 @@ Sottotitolo:
 ### Pagina home — versione "founder-led"
 
 > **Hai mai passato un weekend a fare lo schedule?**
-> Noi sì. Per questo abbiamo costruito SheetBoss.
+> Noi sì. Per questo abbiamo costruito Cosmos.
 
 (Storia personale, autenticità.)
 
@@ -96,7 +96,7 @@ In ogni pagina di acquisizione, articolare i 3 pain principali del target:
 | Multi-generation | "300 alternative confrontabili, in 30 secondi." |
 | Explainability | "Per ogni assegnazione, ti diciamo perché Mario e non Luigi." |
 | Layer AI | "Sposta i turni parlando, non cliccando." |
-| Partner CdL | "Il tuo Consulente del Lavoro è già dentro SheetBoss." |
+| Partner CdL | "Il tuo Consulente del Lavoro è già dentro Cosmos." |
 
 ---
 
@@ -105,7 +105,7 @@ In ogni pagina di acquisizione, articolare i 3 pain principali del target:
 | Obiezione cliente | Risposta breve |
 |---|---|
 | "Non mi fido dell'AI" | "Esatto, neanche noi. Ti mostriamo top-3 candidati e perché. Tu decidi." |
-| "Costa troppo" | "Il costo del lavoro è il 30% del tuo fatturato. Ottimizzarlo del 2% paga 12 anni di SheetBoss." |
+| "Costa troppo" | "Il costo del lavoro è il 30% del tuo fatturato. Ottimizzarlo del 2% paga 12 anni di Cosmos." |
 | "Uso già Excel, va bene" | "Quanto costa la tua ora? Quante ore hai messo nello schedule del mese scorso? Ecco il prezzo reale." |
 | "I miei dipendenti non lo useranno" | "Possono usarlo da telefono per: vedere turni, swappare, candidarsi. Niente da imparare." |
 | "Non ho tempo per implementarlo" | "30 giorni di trial. 7 minuti per il primo schedule. Se non ti convince, smetti senza pagare." |
@@ -121,7 +121,7 @@ In ogni pagina di acquisizione, articolare i 3 pain principali del target:
 
 > Marco organizza un festival di 3 giorni con 60 lavoratori e 8 ruoli. Lo scorso anno gli sono servite 3 settimane per fare lo schedule, ha fatto 40 telefonate per cambi, e un audit successivo gli ha contestato 4 violazioni del riposo 11h.
 >
-> Quest'anno ha provato SheetBoss. Ha inserito i lavoratori in 20 minuti. Ha cliccato "Genera". 30 secondi dopo aveva 100 schedule alternativi. Ha scelto quello con fairness più alta. Ha pubblicato. I lavoratori hanno ricevuto la notifica via email e l'app.
+> Quest'anno ha provato Cosmos. Ha inserito i lavoratori in 20 minuti. Ha cliccato "Genera". 30 secondi dopo aveva 100 schedule alternativi. Ha scelto quello con fairness più alta. Ha pubblicato. I lavoratori hanno ricevuto la notifica via email e l'app.
 >
 > Quando un cuoco si è ammalato 2 giorni prima dell'evento, Marco ha riaperto la generazione, modificato la disponibilità, e in 30 secondi aveva un nuovo schedule conforme.
 >
@@ -160,7 +160,7 @@ In ogni pagina di acquisizione, articolare i 3 pain principali del target:
 >
 > Se gestisci turni in {settore} e vuoi vedere come funziona: rispondi.
 >
-> -- Gabriele, founder di SheetBoss
+> -- Gabriele, founder di Cosmos
 
 ---
 

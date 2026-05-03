@@ -24,9 +24,9 @@ Il CdL **influenza fortemente** la scelta di software gestionali HR / scheduling
 
 ### Cosa offriamo al CdL
 
-1. **Console multi-tenant gratuita** — il CdL vede tutti i suoi clienti SheetBoss in un'unica dashboard
+1. **Console multi-tenant gratuita** — il CdL vede tutti i suoi clienti Cosmos in un'unica dashboard
 2. **Revenue share 15-20%** ricorrente sulla subscription dei clienti referenziati (per tutta la durata del rapporto)
-3. **Co-branding opzionale** — il CdL può presentare SheetBoss come "powered by"
+3. **Co-branding opzionale** — il CdL può presentare Cosmos come "powered by"
 4. **Export payroll certificato** verso il software che il CdL già usa (Zucchetti, TeamSystem, PagheWeb)
 5. **Training tecnico gratuito** sul prodotto + materiale marketing co-brandable
 6. **Listing nel directory partner** sul nostro sito (lead flow inverso)
@@ -68,7 +68,7 @@ Il CdL **influenza fortemente** la scelta di software gestionali HR / scheduling
 **Azioni**:
 1. Eventi dedicati (webinar mensili, presenze a fiere CdL)
 2. Programma referral CdL → CdL (10% finder fee per nuovo CdL portato)
-3. Certificazione "SheetBoss Certified Partner"
+3. Certificazione "Cosmos Certified Partner"
 4. Partnership istituzionali con ordini territoriali e CNO Consulenti del Lavoro
 
 ### Fase 3 — Scale (2028+)
@@ -76,7 +76,7 @@ Il CdL **influenza fortemente** la scelta di software gestionali HR / scheduling
 **Goal**: 100+ CdL → channel principale di acquisizione.
 
 **Azioni**:
-1. Marketplace clienti via partner (CdL "raccomanda" SheetBoss in propria piattaforma)
+1. Marketplace clienti via partner (CdL "raccomanda" Cosmos in propria piattaforma)
 2. Integrazioni dirette con software gestionali CdL
 3. Tier Platinum custom-deal per top performer
 

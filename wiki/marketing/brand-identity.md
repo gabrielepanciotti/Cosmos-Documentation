@@ -9,7 +9,7 @@ owner: gabriele
 
 ## Status naming
 
-> **Decisione strategica (2026-04-26)**: il nome attuale **"SheetBoss"** è probabilmente **temporaneo**. Rebrand previsto prima del launch commerciale Q3 2026.
+> **Decisione strategica (2026-04-26)**: il nome attuale **"Cosmos"** è probabilmente **temporaneo**. Rebrand previsto prima del launch commerciale Q3 2026.
 
 **Candidati attuali**:
 - `Cosmos`
@@ -62,7 +62,7 @@ Vedi [[../product/vision-and-scope]] per la versione estesa.
 
 > "Il primo scheduling SaaS in Italia che genera schedule conformi al CCNL, ti spiega ogni decisione, e si integra con il tuo Consulente del Lavoro."
 
-### Cosa SheetBoss È
+### Cosa Cosmos È
 - **Motore di ottimizzazione** constraint-based
 - Sistema con **report dimostrabili** (proof-like)
 - Progettato per **contesti complessi** non-standard
@@ -92,7 +92,7 @@ Vedi [[../product/vision-and-scope]] e [[../product/algorithm]] per dettaglio.
 
 ## Tone of voice
 
-| Asse | SheetBoss | NON SheetBoss |
+| Asse | Cosmos | NON Cosmos |
 |---|---|---|
 | **Registro** | Tecnico-credibile, accessibile | Marketing-y, hype, "magico" |
 | **Persona** | Esperto che semplifica | Venditore aggressivo |
@@ -132,10 +132,10 @@ Opzioni:
 ## Elevator Pitch
 
 ### 30 secondi (italiano)
-> "SheetBoss è un SaaS di scheduling per PMI italiane in ristorazione, hospitality, security, eventi. A differenza dei competitor generici, abbiamo un solver che rispetta nativamente il CCNL — quindi non rischi sanzioni — e ti spiega ogni decisione del sistema. Lavoriamo anche con i Consulenti del Lavoro, che ricevono una console gratuita per gestire i loro clienti."
+> "Cosmos è un SaaS di scheduling per PMI italiane in ristorazione, hospitality, security, eventi. A differenza dei competitor generici, abbiamo un solver che rispetta nativamente il CCNL — quindi non rischi sanzioni — e ti spiega ogni decisione del sistema. Lavoriamo anche con i Consulenti del Lavoro, che ricevono una console gratuita per gestire i loro clienti."
 
 ### 30 secondi (inglese, per investitori EU)
-> "SheetBoss is a B2B SaaS for shift scheduling targeted at Italian SMEs in hospitality, security, and events. Unlike generic competitors like Deputy or When I Work, we have a constraint-based solver with native CCNL labor-law compliance — solving a critical pain point for the Italian market — and AI-driven explainability. We're entering an underserved market via a unique channel partnership with Italian labor consultants."
+> "Cosmos is a B2B SaaS for shift scheduling targeted at Italian SMEs in hospitality, security, and events. Unlike generic competitors like Deputy or When I Work, we have a constraint-based solver with native CCNL labor-law compliance — solving a critical pain point for the Italian market — and AI-driven explainability. We're entering an underserved market via a unique channel partnership with Italian labor consultants."
 
 ---
 

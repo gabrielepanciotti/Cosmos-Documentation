@@ -5,7 +5,7 @@ description: Use when the user wants an executive brief or summary tailored to a
 
 # brief-stakeholder — Exec brief tailored
 
-Genera un brief sintetico per uno stakeholder specifico, attingendo dalla wiki SheetBoss. Output adatto a essere letto in 5 minuti dal destinatario.
+Genera un brief sintetico per uno stakeholder specifico, attingendo dalla wiki Cosmos. Output adatto a essere letto in 5 minuti dal destinatario.
 
 ## Quando partire
 
@@ -107,7 +107,7 @@ Schema generale (adatta sezioni al ruolo):
 
 ## TL;DR (3 righe)
 
-<frase 1: cosa è SheetBoss in 1 riga>
+<frase 1: cosa è Cosmos in 1 riga>
 <frase 2: dove siamo oggi (stato dev / commerciale / funding)>
 <frase 3: cosa chiediamo a questo stakeholder>
 

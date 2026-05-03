@@ -1,6 +1,6 @@
-# SheetBoss — Knowledge Base
+# Cosmos — Knowledge Base
 
-Base di conoscenza operativa di tutta l'azienda **SheetBoss** (AI Shift Manager SaaS) — copre Product, Engineering, Sales, Marketing, Operations, Finance, Legal, People, Customers.
+Base di conoscenza operativa di tutta l'azienda **Cosmos** (AI Shift Manager SaaS) — copre Product, Engineering, Sales, Marketing, Operations, Finance, Legal, People, Customers.
 
 Gestita da un agente AI seguendo le regole in [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md).
 
@@ -46,7 +46,7 @@ Gestita da un agente AI seguendo le regole in [SYSTEM_PROMPT.md](SYSTEM_PROMPT.m
 
 ## Source code
 
-Repository codice prodotto: `C:/srv/SheetBoss` — Flask backend + React frontend.
+Repository codice prodotto: `C:/srv/Cosmos` — Flask backend + React frontend.
 Questa repo contiene **solo documentazione**.
 
 ## Convenzioni

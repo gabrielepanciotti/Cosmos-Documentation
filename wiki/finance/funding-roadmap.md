@@ -6,7 +6,7 @@ sources: ""
 
 # Funding Roadmap — Bandi e Investitori
 
-Strategia di finanziamento per SheetBoss: **mix di bandi pubblici a fondo perduto** (CAC ≈ 0 sul capitale) **+ angel/VC** quando il prodotto avrà metriche di traction.
+Strategia di finanziamento per Cosmos: **mix di bandi pubblici a fondo perduto** (CAC ≈ 0 sul capitale) **+ angel/VC** quando il prodotto avrà metriche di traction.
 
 > **Decisione strategica**: prima sfruttare al massimo bandi pubblici italiani (Resto al Sud / Autoimpiego, Smart&Start, voucher 3I), poi pitch investitori per Series Seed quando l'MRR è in growth.
 
@@ -53,7 +53,7 @@ Strategia di finanziamento per SheetBoss: **mix di bandi pubblici a fondo perdut
 - Istruttoria 60-120 giorni
 - Erogazioni a stati avanzamento lavori
 
-**Status SheetBoss**:
+**Status Cosmos**:
 - ⏳ **DECISIONE RICHIESTA**: sede in zona ammessa? Se sì → bando prioritario
 - ⏳ Necessario business plan formale (vedi [[business-plan]])
 
@@ -73,7 +73,7 @@ Strategia di finanziamento per SheetBoss: **mix di bandi pubblici a fondo perdut
 
 **Requisiti / target simili a Resto al Sud** ma con regole adattate.
 
-**Status SheetBoss**:
+**Status Cosmos**:
 - ⏳ Mutuamente esclusivo con Resto al Sud (per geografia)
 - ⏳ Verifica importi 2026 e finestra apertura
 
@@ -108,7 +108,7 @@ Strategia di finanziamento per SheetBoss: **mix di bandi pubblici a fondo perdut
 - Istruttoria 60 giorni
 - Approvazione → contratto → erogazioni a SAL
 
-**Status SheetBoss**:
+**Status Cosmos**:
 - 📋 **Pianificato per 2027** (post 6 mesi di attività con metriche)
 - ⏳ Prerequisito: iscrizione startup innovative completata
 
@@ -128,7 +128,7 @@ Strategia di finanziamento per SheetBoss: **mix di bandi pubblici a fondo perdut
 - Registrazione software SIAE
 - Consulenza in proprietà intellettuale
 
-**Status SheetBoss**:
+**Status Cosmos**:
 - 📋 **Da richiedere** subito post-iscrizione startup innovative
 - Copre integralmente i costi di [[../legal/trademark]] + [[../legal/ip-protection]]
 
@@ -139,7 +139,7 @@ Spese R&S danno diritto a **credito d'imposta** (compensabile con tasse):
 - **R&S applicata e sviluppo sperimentale**: 10%, max €2M
 - **Innovazione tecnologica e Industria 4.0**: 5-10%
 
-Per SheetBoss → applicabile su spese di sviluppo solver, AI engine, integrazioni custom. Da formalizzare con commercialista in dichiarazione fiscale.
+Per Cosmos → applicabile su spese di sviluppo solver, AI engine, integrazioni custom. Da formalizzare con commercialista in dichiarazione fiscale.
 
 ### F. Bandi regionali (variabili)
 
@@ -159,7 +159,7 @@ Per fasi successive (post-€500K MRR):
 - **EUREKA Eurostars** — partnership transnazionali R&D
 - **Cluster Health, Industry, Digital** — temi specifici
 
-> Realistico: pre-Series A SheetBoss non è candidabile. Da pianificare post-2027.
+> Realistico: pre-Series A Cosmos non è candidabile. Da pianificare post-2027.
 
 ---
 
@@ -167,7 +167,7 @@ Per fasi successive (post-€500K MRR):
 
 ### Categorie target
 
-| Categoria | Cifre tipiche | Quando avvicinarli | Priorità SheetBoss |
+| Categoria | Cifre tipiche | Quando avvicinarli | Priorità Cosmos |
 |---|---|---|---|
 | **F&F** (Family & Friends) | €5K-50K | Già ora | Già usato (capitale soci) |
 | **Angel investor singoli** | €25K-200K | Q4 2026 (post-launch + 5-10 clienti) | Alta |

@@ -21,12 +21,12 @@ Formato: `YYYY-MM-DD HH:MM | MODALITÀ | descrizione | file toccati (N)`
 
 - `2026-04-26 14:00 | EDIT | Riscritta vision-and-scope.md in italiano completo (vision, mission, scope, principi non negoziabili) | 1 file`
 - `2026-04-26 14:30 | EDIT | Aggiornato project-summary.md (rimosso riferimento VUS COM, FastAPI invece di Flask, naming come open question, link a tutti i nuovi docs) | 1 file`
-- `2026-04-26 14:45 | EDIT | Creato features.md catalogo completo funzionalità (presenti, in sviluppo, pianificate, future) basato su backlog.md C:/srv/SheetBoss | 1 file`
+- `2026-04-26 14:45 | EDIT | Creato features.md catalogo completo funzionalità (presenti, in sviluppo, pianificate, future) basato su backlog.md C:/srv/Cosmos | 1 file`
 - `2026-04-26 15:00 | EDIT | Creato algorithm.md descrizione divulgativa del solver (per pitch, marketing, IP) | 1 file`
 - `2026-04-26 15:15 | EDIT | Creato sales/pricing-tiers.md CANONICA (3 piani: starter/pro/enterprise, trial 30g, billing) basato su subscription-plans.md (def 2026-04-18) | 1 file`
 - `2026-04-26 15:30 | EDIT | Creato sales/engagement-models.md (8 tipi di ingaggio cliente) | 1 file`
 - `2026-04-26 15:45 | EDIT | Creato sales/partner-program.md (Consulenti del Lavoro, rev share 15-20%, tier Bronze/Silver/Gold) | 1 file`
-- `2026-04-26 16:00 | EDIT | Creato legal/company-setup.md (apertura società, forma giuridica, sede, ATECO, roadmap) — SheetBoss INDIPENDENTE da VUS COM | 1 file`
+- `2026-04-26 16:00 | EDIT | Creato legal/company-setup.md (apertura società, forma giuridica, sede, ATECO, roadmap) — Cosmos INDIPENDENTE da VUS COM | 1 file`
 - `2026-04-26 16:15 | EDIT | Creato legal/innovative-startup.md (iscrizione registro, benefici fiscali, voucher 3I) | 1 file`
 - `2026-04-26 16:30 | EDIT | Creato legal/trademark.md (status candidati Cosmos/SolveShift, classi Nice 9+42, strategia geografica IT→EU→Madrid, costi) | 1 file`
 - `2026-04-26 16:45 | EDIT | Creato legal/ip-protection.md (segreto industriale solver, NO open source, NDA, ToS, registrazione SIAE) | 1 file`

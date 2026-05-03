@@ -56,7 +56,7 @@ Results page → Visualization, PDF export
 ## Project Structure
 
 ```
-SheetBoss/
+Cosmos/
 ├── backend/
 │   ├── app/
 │   │   ├── __init__.py              # Application factory

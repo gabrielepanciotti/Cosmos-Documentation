@@ -1,11 +1,11 @@
 ---
 name: wiki-audit
-description: Use when the user wants to audit the SheetBoss vault for orphan notes, broken wikilinks, missing frontmatter, abandoned plans, duplicate concepts, or inconsistencies between domains. Triggers on "audit wiki", "manutenzione vault", "trova problemi", "health check", "lint vault", "controlla coerenza wiki". Esegue solo lettura, mai fix automatici. Genera report strutturato per categoria. Corrisponde alla modalità LINT del SYSTEM_PROMPT.
+description: Use when the user wants to audit the Cosmos vault for orphan notes, broken wikilinks, missing frontmatter, abandoned plans, duplicate concepts, or inconsistencies between domains. Triggers on "audit wiki", "manutenzione vault", "trova problemi", "health check", "lint vault", "controlla coerenza wiki". Esegue solo lettura, mai fix automatici. Genera report strutturato per categoria. Corrisponde alla modalità LINT del SYSTEM_PROMPT.
 ---
 
 # wiki-audit — Health check del vault (read-only)
 
-Esegue audit di qualità sulla wiki SheetBoss. **Mai applicare fix automatici**: produci solo report. L'utente decide cosa correggere e quando. Corrisponde alla modalità **LINT** del `SYSTEM_PROMPT.md`.
+Esegue audit di qualità sulla wiki Cosmos. **Mai applicare fix automatici**: produci solo report. L'utente decide cosa correggere e quando. Corrisponde alla modalità **LINT** del `SYSTEM_PROMPT.md`.
 
 ## Quando partire
 
@@ -98,7 +98,7 @@ Tool: una passata `Grep -rh "^tags:" wiki/` + parsing.
 
 ### 8. Incongruenze cross-dominio
 
-Le più probabili nel vault SheetBoss:
+Le più probabili nel vault Cosmos:
 - **Pricing**: confronta `wiki/sales/pricing-tiers.md` (canonica) con menzioni di pricing in `wiki/finance/`, `wiki/marketing/`. Differenze numeriche?
 - **KPI**: confronta `wiki/finance/unit-economics.md` (canonica) con KPI menzionati in `wiki/sales/`, `wiki/marketing/`.
 - **Naming prodotto**: il rebrand è ancora aperto. Verifica menzioni del nome attuale vs eventuale nome nuovo.

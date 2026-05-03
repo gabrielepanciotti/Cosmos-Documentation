@@ -211,6 +211,8 @@
   },
   "active": "824c7eff33cd2f79",
   "lastOpenFiles": [
+    "rename_to_cosmos.ps1",
+    "rename_to_cosmos.ps1.tmp.43188.1777826202531",
     "wiki/index.md.tmp.44112.1777823958576",
     "wiki/engineering/scheduler-engine.md.tmp.44112.1777823927836",
     "wiki/engineering/deployment.md.tmp.44112.1777823873961",
@@ -223,9 +225,7 @@
     "00_meta/Flussi-SaaS.md",
     "00_meta/Flussi-SaaS.md.tmp.2796.1777820173883",
     "00_meta/Plugin-Guida.md",
-    "00_meta/Plugin-Guida.md.tmp.2796.1777820106973",
     "00_meta/Claude-Workflow.md",
-    "00_meta/Claude-Workflow.md.tmp.2796.1777820060817",
     "00_meta/README.md",
     "CLAUDE.md",
     "wiki/log.md",

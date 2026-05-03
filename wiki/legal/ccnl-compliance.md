@@ -6,13 +6,13 @@ sources: "[[../../raw/external/strategy-04-compliance]]"
 
 # CCNL Compliance
 
-> **Differenziatore strategico**: SheetBoss integra l'**enforcement CCNL** direttamente nel solver. Non è un layer di reportistica post-fatto, è un constraint matematico pre-generazione.
+> **Differenziatore strategico**: Cosmos integra l'**enforcement CCNL** direttamente nel solver. Non è un layer di reportistica post-fatto, è un constraint matematico pre-generazione.
 
 ---
 
 ## Cosa significa "CCNL-aware solver"
 
-Il solver SheetBoss accetta un **profilo CCNL** come input e mappa le regole legali in:
+Il solver Cosmos accetta un **profilo CCNL** come input e mappa le regole legali in:
 
 - **Hard constraint** (mai violati): es. riposo giornaliero 11h, riposo settimanale 35h, tetto 48h medio
 - **Soft constraint con penalità** (peso economico): es. maggiorazione notturna 50-60%, straordinario 25-50%
@@ -84,7 +84,7 @@ Le regole CCNL **cambiano nel tempo** (rinnovi triennali, integrativi territoria
 > **DECISIONE STRATEGICA aperta**: come gestiamo l'aggiornamento delle regole quando un CCNL viene rinnovato?
 >
 > Opzioni:
-> 1. **Manuale interno**: team SheetBoss aggiorna ogni rinnovo (lavoroso, ritardo)
+> 1. **Manuale interno**: team Cosmos aggiorna ogni rinnovo (lavoroso, ritardo)
 > 2. **Partner consulente del lavoro**: contratto con CdL specializzato che fornisce aggiornamenti certificati (€500-2000/anno per CCNL)
 > 3. **Crowdsourced**: clienti enterprise propongono modifiche, validate da CdL partner
 >
@@ -124,7 +124,7 @@ Le regole CCNL **cambiano nel tempo** (rinnovi triennali, integrativi territoria
 
 ## Certificazioni worker
 
-Oltre al CCNL puro, SheetBoss tracker certificazioni con scadenza che impattano l'eligibilità:
+Oltre al CCNL puro, Cosmos tracker certificazioni con scadenza che impattano l'eligibilità:
 
 | Certificazione | Settore | Scadenza tipica |
 |---|---|---|
@@ -144,7 +144,7 @@ Oltre al CCNL puro, SheetBoss tracker certificazioni con scadenza che impattano 
 
 Il solver genera schedule. Per chiudere il ciclo serve **export verso il software paghe** del cliente (o del CdL). Formati target:
 
-| Software paghe | Formato richiesto | Status SheetBoss |
+| Software paghe | Formato richiesto | Status Cosmos |
 |---|---|---|
 | **Zucchetti** | XML TRRIPW | 📋 Pianificato |
 | **TeamSystem** | RILPRE posizionale (campi a larghezza fissa) | 📋 Pianificato |
@@ -158,19 +158,19 @@ Il solver genera schedule. Per chiudere il ciclo serve **export verso il softwar
 
 ## Manleva e responsabilità
 
-> **Rischio chiave**: se SheetBoss genera uno schedule con errore CCNL e il cliente paga sanzioni / cause di lavoro, il cliente potrebbe rivalersi su SheetBoss.
+> **Rischio chiave**: se Cosmos genera uno schedule con errore CCNL e il cliente paga sanzioni / cause di lavoro, il cliente potrebbe rivalersi su Cosmos.
 
 Mitigazione contrattuale:
 
 ```
 DAL ToS / EULA:
-1. SheetBoss fornisce uno strumento di supporto decisionale, NON consulenza
+1. Cosmos fornisce uno strumento di supporto decisionale, NON consulenza
    legale o contributiva.
 2. La verifica finale dell'aderenza CCNL e delle norme applicabili è
    responsabilità del Titolare (cliente).
 3. Override manuali eseguiti dal cliente sui constraint CCNL trasferiscono
    integralmente la responsabilità sul cliente, con tracciabilità immutabile.
-4. SheetBoss esclude responsabilità per inesattezze nelle regole CCNL
+4. Cosmos esclude responsabilità per inesattezze nelle regole CCNL
    derivanti da rinnovi non ancora aggiornati nel sistema (con SLA di
    aggiornamento dichiarato per ogni CCNL).
 5. Limite massimo responsabilità contrattuale = 12 mensilità del canone.

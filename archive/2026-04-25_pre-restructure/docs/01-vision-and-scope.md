@@ -1,6 +1,6 @@
 # 01 — Vision & Scope
 
-## What SheetBoss Does
+## What Cosmos Does
 
 SaaS multi-tenant that generates optimized work schedules for complex, irregular environments: multi-day festivals, venues with night operations, high-season hospitality, temporary staffing, production crews.
 

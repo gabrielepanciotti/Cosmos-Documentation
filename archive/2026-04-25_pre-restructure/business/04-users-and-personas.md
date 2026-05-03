@@ -67,22 +67,22 @@
 ### UC1 — Multi-Day Festival with Overnight Shifts
 - **Context**: 3-day outdoor music festival, 60 workers, 10 roles
 - **Complexity**: Overnight shifts crossing day boundaries, variable staffing by day/time, temporary workers with limited availability
-- **SheetBoss Value**: Automatic overnight handling, constraint enforcement, multi-generation exploration for best solution
+- **Cosmos Value**: Automatic overnight handling, constraint enforcement, multi-generation exploration for best solution
 
 ### UC2 — Weekly Peak Season Scheduling
 - **Context**: Hotel chain during summer, 40 staff, weekly schedule rotation
 - **Complexity**: Weekend balance, night shift limits, minimum rest between shifts, part-time workers with hour minimums
-- **SheetBoss Value**: Recurring pattern support, fairness optimization, labor law constraint automation
+- **Cosmos Value**: Recurring pattern support, fairness optimization, labor law constraint automation
 
 ### UC3 — What-If Weight Comparison
 - **Context**: Manager wants to compare "maximize fairness" vs "maximize skill match"
 - **Complexity**: Same input data, different soft weight configurations
-- **SheetBoss Value**: Preset system, multi-generation comparison, side-by-side metrics
+- **Cosmos Value**: Preset system, multi-generation comparison, side-by-side metrics
 
 ### UC4 — Conflict Resolution After Availability Changes
 - **Context**: Worker calls in sick 2 days before event, schedule already published
 - **Complexity**: Need to regenerate with updated availability without starting from scratch
-- **SheetBoss Value**: Draft system preserves configuration, regeneration with single change, published schedule replacement
+- **Cosmos Value**: Draft system preserves configuration, regeneration with single change, published schedule replacement
 
 ## User Research Status
 

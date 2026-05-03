@@ -7,7 +7,7 @@ owner: gabriele
 
 # Business Model
 
-Modello di business di SheetBoss. Per pricing concreto vedi [[../sales/pricing-tiers]] (canonica). Per metriche operative vedi [[unit-economics]].
+Modello di business di Cosmos. Per pricing concreto vedi [[../sales/pricing-tiers]] (canonica). Per metriche operative vedi [[unit-economics]].
 
 ---
 
@@ -169,7 +169,7 @@ Ogni cliente onboarded via CdL → costo = 15-20% della subscription (verso CdL)
 | **Shyfter** | €4/user/mese | Belga, EU growing | Concorrente diretto EU |
 | **Combo** | €2-5/user/mese | Francese | Concorrente diretto FR/IT |
 
-> **Posizionamento SheetBoss**: prezzi premium su feature compliance CCNL + explainability AI. Non competiamo sul prezzo basso (mass market), ma sul valore (CCNL compliance + AI nativa). Vedi [[../marketing/go-to-market]].
+> **Posizionamento Cosmos**: prezzi premium su feature compliance CCNL + explainability AI. Non competiamo sul prezzo basso (mass market), ma sul valore (CCNL compliance + AI nativa). Vedi [[../marketing/go-to-market]].
 
 ---
 

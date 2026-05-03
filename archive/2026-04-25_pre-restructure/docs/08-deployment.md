@@ -25,7 +25,7 @@
 ```bash
 # 1. Clone and configure
 git clone <repo-url>
-cd SheetBoss
+cd Cosmos
 cp .env.example .env
 
 # 2. Backend venv
@@ -69,10 +69,10 @@ cd frontend && npm run dev
 | Variable | Example | Note |
 |----------|---------|------|
 | APP_ENV | development | development / production |
-| POSTGRES_USER | sheetboss | |
-| POSTGRES_PASSWORD | sheetboss | Change in prod |
-| POSTGRES_DB | sheetboss_dev | |
-| DATABASE_URL | postgresql://sheetboss:sheetboss@localhost:5434/sheetboss_dev | localhost in dev, db:5432 in prod |
+| POSTGRES_USER | cosmos | |
+| POSTGRES_PASSWORD | cosmos | Change in prod |
+| POSTGRES_DB | cosmos_dev | |
+| DATABASE_URL | postgresql://cosmos:cosmos@localhost:5434/cosmos_dev | localhost in dev, db:5432 in prod |
 | SECRET_KEY | change-me | Change in prod |
 | JWT_SECRET_KEY | change-me | Change in prod |
 
@@ -122,7 +122,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up --build 
 docker compose -f docker-compose.prod.yml --env-file .env.production logs -f
 
 # DB shell
-psql -h localhost -p 5434 -U sheetboss -d sheetboss_dev
+psql -h localhost -p 5434 -U cosmos -d cosmos_dev
 
 # Migrations
 cd backend && .venv/Scripts/activate
@@ -137,4 +137,4 @@ cd backend && .venv/Scripts/activate && pytest --cov=app
 
 ## pgAdmin
 Global setup at `C:/srv/pgadmin/` — `docker compose up -d`.
-SheetBoss server: localhost:5434. Login: admin@vuscom.it / Vus7410!
+Cosmos server: localhost:5434. Login: admin@vuscom.it / Vus7410!

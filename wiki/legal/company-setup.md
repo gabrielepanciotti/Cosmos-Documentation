@@ -6,7 +6,7 @@ sources: ""
 
 # Apertura Società
 
-> **Vincolo strategico**: SheetBoss è **società indipendente** da VUS COM SRL. Nessun riferimento incrociato, branding o ownership condiviso documentato.
+> **Vincolo strategico**: Cosmos è **società indipendente** da VUS COM SRL. Nessun riferimento incrociato, branding o ownership condiviso documentato.
 
 ## Status attuale
 
@@ -32,7 +32,7 @@ sources: ""
 |---|---|---|---|
 | **SRLs** (Società a Responsabilità Limitata semplificata) | Capitale min €1, costi notarili ridotti, ammessa al registro startup innovative | Solo persone fisiche socie, capitale max €10.000 | Bootstrap puro, founder unico |
 | **SRL ordinaria** | Flessibilità statuto, ammette persone giuridiche socie, no tetto capitale | Capitale min €10.000 (€2.500 versati al momento), costi notarili maggiori | Multi-founder, ingresso investitori previsto entro 12 mesi |
-| **SRL innovativa** | Stesso di SRL ordinaria + tutti i benefici startup innovativa | Devo soddisfare requisiti (vedi [[innovative-startup]]) | **Raccomandato per SheetBoss** — appena soddisfa i criteri |
+| **SRL innovativa** | Stesso di SRL ordinaria + tutti i benefici startup innovativa | Devo soddisfare requisiti (vedi [[innovative-startup]]) | **Raccomandato per Cosmos** — appena soddisfa i criteri |
 | **SpA** | Ideale per round VC > €1M, possibilità quote pubbliche | Capitale min €50.000, oneri amministrativi pesanti | Solo se Series A imminente |
 
 > **DECISIONE RICHIESTA**:

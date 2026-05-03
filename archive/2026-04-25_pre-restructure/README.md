@@ -1,11 +1,11 @@
-# SheetBoss — AI Shift Manager SaaS
+# Cosmos — AI Shift Manager SaaS
 
 > Multi-tenant SaaS for constraint-based shift scheduling and optimization.
 > Not a calendar — a solver with explainability, versioning, and auditability.
 
 ## Documentation Structure
 
-This repository contains the **complete knowledge base** for SheetBoss, organized in two sections:
+This repository contains the **complete knowledge base** for Cosmos, organized in two sections:
 
 ### Technical Documentation (`docs/`)
 
@@ -69,7 +69,7 @@ Strategy, identity, and operations — everything beyond code.
 
 ## Source Code
 
-Repository: `C:/srv/SheetBoss` — Flask backend + React frontend monorepo.
+Repository: `C:/srv/Cosmos` — Flask backend + React frontend monorepo.
 
 ## Credentials (Dev)
 

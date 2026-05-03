@@ -32,7 +32,7 @@ sources: ""
 ```bash
 # 1. Clone e configurazione
 git clone <repo-url>
-cd SheetBoss
+cd Cosmos
 cp .env.example .env
 
 # 2. Backend venv
@@ -75,10 +75,10 @@ cd frontend && npm run dev
 | Variabile | Esempio | Note |
 |---|---|---|
 | `APP_ENV` | development | development / production |
-| `POSTGRES_USER` | sheetboss | |
-| `POSTGRES_PASSWORD` | sheetboss | Cambiare in prod |
-| `POSTGRES_DB` | sheetboss_dev | |
-| `DATABASE_URL` | `postgresql://sheetboss:sheetboss@localhost:5434/sheetboss_dev` | localhost in dev, db:5432 in prod |
+| `POSTGRES_USER` | cosmos | |
+| `POSTGRES_PASSWORD` | cosmos | Cambiare in prod |
+| `POSTGRES_DB` | cosmos_dev | |
+| `DATABASE_URL` | `postgresql://cosmos:cosmos@localhost:5434/cosmos_dev` | localhost in dev, db:5432 in prod |
 | `SECRET_KEY` | change-me | Cambiare in prod (32+ char random) |
 | `JWT_SECRET_KEY` | change-me | Cambiare in prod |
 | `APP_URL` | http://localhost:3010 | Base URL frontend, usato per link nelle email (activation, signup confirmation, ...) |
@@ -135,7 +135,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.production logs -f
 docker compose -f docker-compose.prod.yml --env-file .env.production exec backend alembic upgrade head
 
 # Shell DB
-psql -h localhost -p 5434 -U sheetboss -d sheetboss_dev
+psql -h localhost -p 5434 -U cosmos -d cosmos_dev
 
 # Migrazioni
 cd backend && .venv/Scripts/activate
@@ -152,7 +152,7 @@ pytest --cov=app
 ## Reset DB completo (in caso di corruzione)
 
 ```bash
-psql -h localhost -p 5434 -U sheetboss -d sheetboss_dev \
+psql -h localhost -p 5434 -U cosmos -d cosmos_dev \
   -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
 cd backend && .venv/Scripts/activate
 alembic upgrade head
@@ -176,7 +176,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.production exec backen
 Setup globale in `C:/srv/pgadmin/` — `cd C:/srv/pgadmin && docker compose up -d`.
 Server pre-configurati:
 - VUS COM (Hub Offerte / Cruscotto / ETL) — localhost:5432
-- SheetBoss — localhost:5434
+- Cosmos — localhost:5434
 
 Login: `admin@vuscom.it` / `Vus7410!`.
 

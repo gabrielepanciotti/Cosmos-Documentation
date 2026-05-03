@@ -6,7 +6,7 @@ sources: "[[../../raw/external/strategy-03-sales]] [[../../raw/external/strategy
 
 # Unit Economics & KPI
 
-KPI operativi e finanziari di SheetBoss. **Pagina canonica** per ogni metrica citata altrove (linka qui invece di duplicare).
+KPI operativi e finanziari di Cosmos. **Pagina canonica** per ogni metrica citata altrove (linka qui invece di duplicare).
 
 ---
 
@@ -143,7 +143,7 @@ Misura la capacità di mantenere e crescere i clienti esistenti.
 | > 110% | Best in class |
 | > 130% | Spectacular (Snowflake, Datadog) |
 
-| Periodo | Target SheetBoss |
+| Periodo | Target Cosmos |
 |---|---|
 | Y1 | > 100% |
 | Y3 | > 110% |

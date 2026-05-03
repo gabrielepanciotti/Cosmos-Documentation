@@ -6,7 +6,7 @@ sources: "[[../../raw/external/strategy-04-compliance]]"
 
 # GDPR & Privacy Compliance
 
-SheetBoss tratta dati personali di lavoratori (nome, ruolo, disponibilità, presenze, ore lavorate, certificazioni). È quindi **soggetto al GDPR** (Reg. UE 2016/679) come **Responsabile del trattamento** (Data Processor) per conto dei clienti aziendali (Titolari).
+Cosmos tratta dati personali di lavoratori (nome, ruolo, disponibilità, presenze, ore lavorate, certificazioni). È quindi **soggetto al GDPR** (Reg. UE 2016/679) come **Responsabile del trattamento** (Data Processor) per conto dei clienti aziendali (Titolari).
 
 ---
 
@@ -14,18 +14,18 @@ SheetBoss tratta dati personali di lavoratori (nome, ruolo, disponibilità, pres
 
 | Ruolo | Soggetto | Responsabilità |
 |---|---|---|
-| **Titolare del trattamento** (Controller) | Azienda cliente di SheetBoss | Decide finalità e mezzi del trattamento dei propri dipendenti |
-| **Responsabile del trattamento** (Processor) | SheetBoss SRL | Tratta i dati per conto del Titolare, secondo istruzioni nel DPA |
+| **Titolare del trattamento** (Controller) | Azienda cliente di Cosmos | Decide finalità e mezzi del trattamento dei propri dipendenti |
+| **Responsabile del trattamento** (Processor) | Cosmos SRL | Tratta i dati per conto del Titolare, secondo istruzioni nel DPA |
 | **Sub-responsabili** (Sub-processor) | Hosting provider, email provider, AI provider | Trattano dati per conto del Processor con autorizzazione del Titolare |
 | **Interessati** (Data Subjects) | Lavoratori | Persone fisiche i cui dati sono trattati |
 
-> **Implicazione operativa**: SheetBoss deve fornire al cliente un **DPA (Data Processing Agreement)** firmato come allegato al contratto SaaS.
+> **Implicazione operativa**: Cosmos deve fornire al cliente un **DPA (Data Processing Agreement)** firmato come allegato al contratto SaaS.
 
 ---
 
 ## Categorie di dati trattati
 
-| Categoria | Esempi in SheetBoss | Sensibilità |
+| Categoria | Esempi in Cosmos | Sensibilità |
 |---|---|---|
 | **Dati identificativi** | Nome, cognome, email, ruolo aziendale | Standard |
 | **Dati lavorativi** | Skill, certificazioni (HACCP, antincendio), CCNL applicato | Standard |
@@ -34,11 +34,11 @@ SheetBoss tratta dati personali di lavoratori (nome, ruolo, disponibilità, pres
 | **Geolocalizzazione** | Solo geofencing **locale** per timbratura (token boolean, no coordinate) | Sensibile — gestito con cautela |
 | **Audit / log** | Override manuali, modifiche schedule | Standard |
 
-> **Decisione presa**: SheetBoss **NON** tratta dati biometrici (impronta, riconoscimento facciale, eccetera) e **NON** invia coordinate GPS al server. Solo verifica boolean "è in zona". Vedi `strategy/04-compliance` — sanzione Garante 50.000€ provvedimento 135/2025 per geolocalizzazione continua: **rischio specificamente mitigato**.
+> **Decisione presa**: Cosmos **NON** tratta dati biometrici (impronta, riconoscimento facciale, eccetera) e **NON** invia coordinate GPS al server. Solo verifica boolean "è in zona". Vedi `strategy/04-compliance` — sanzione Garante 50.000€ provvedimento 135/2025 per geolocalizzazione continua: **rischio specificamente mitigato**.
 
 ---
 
-## Adempimenti SheetBoss come Processor
+## Adempimenti Cosmos come Processor
 
 ### Obbligatori
 
@@ -58,7 +58,7 @@ Il DPO è **obbligatorio** ex art. 37 GDPR se:
 - Monitoraggio sistematico su larga scala di interessati
 - Autorità pubblica
 
-**Per SheetBoss**: non obbligatorio in fase startup (volume basso). Diventa **fortemente consigliato** quando:
+**Per Cosmos**: non obbligatorio in fase startup (volume basso). Diventa **fortemente consigliato** quando:
 - 1000+ tenant attivi
 - Estensione a dati sensibili (sanitari, biometrici)
 - Espansione settore pubblico
@@ -99,7 +99,7 @@ Il DPO è **obbligatorio** ex art. 37 GDPR se:
 
 ## DPIA (Data Protection Impact Assessment)
 
-DPIA obbligatoria per trattamenti **ad alto rischio** (art. 35 GDPR). Per SheetBoss:
+DPIA obbligatoria per trattamenti **ad alto rischio** (art. 35 GDPR). Per Cosmos:
 
 - ❌ **Non obbligatoria di default** — trattiamo dati standard di lavoratori, no profilazione automatica decisionale
 - ⚠️ **Diventa raccomandata** se:
@@ -115,7 +115,7 @@ DPIA obbligatoria per trattamenti **ad alto rischio** (art. 35 GDPR). Per SheetB
 
 I lavoratori (interessati) hanno diritto a:
 
-| Diritto | Implementazione SheetBoss |
+| Diritto | Implementazione Cosmos |
 |---|---|
 | **Accesso** | Worker portal espone dati personali del lavoratore |
 | **Rettifica** | Worker può modificare email, preferenze; Manager modifica dati |
@@ -125,7 +125,7 @@ I lavoratori (interessati) hanno diritto a:
 | **Opposizione** | Procedura interna |
 | **Revoca consenso** | Email opt-out + cancellazione account |
 
-> **Implementazione**: il worker fa richiesta al **Titolare** (azienda datrice di lavoro), non a noi. Il Titolare usa funzioni admin di SheetBoss per applicare la richiesta. Vedi DPA.
+> **Implementazione**: il worker fa richiesta al **Titolare** (azienda datrice di lavoro), non a noi. Il Titolare usa funzioni admin di Cosmos per applicare la richiesta. Vedi DPA.
 
 ---
 

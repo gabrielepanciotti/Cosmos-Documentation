@@ -1,6 +1,6 @@
-# CLAUDE.md — SheetBoss Knowledge Base
+# CLAUDE.md — Cosmos Knowledge Base
 
-Vault Obsidian che ospita la **Knowledge Base aziendale di SheetBoss** (SaaS "AI Shift Manager", scheduler turni multi-tenant Flask + React + PostgreSQL). Questa NON è la repo del codice: il prodotto vive in `C:/srv/SheetBoss`. Qui dentro c'è solo conoscenza editoriale di prima parte, per uso interno (founder, futuro team, advisor, investor, agenti AI).
+Vault Obsidian che ospita la **Knowledge Base aziendale di Cosmos** (SaaS "AI Shift Manager", scheduler turni multi-tenant Flask + React + PostgreSQL). Questa NON è la repo del codice: il prodotto vive in `C:/srv/Cosmos`. Qui dentro c'è solo conoscenza editoriale di prima parte, per uso interno (founder, futuro team, advisor, investor, agenti AI).
 
 L'autorità operativa per la manutenzione della KB è `SYSTEM_PROMPT.md` in root. Questo file è la lente Claude Code: dice **come** lavorare quando l'utente apre una sessione qui.
 
@@ -151,7 +151,7 @@ Tutte le skill seguono il SYSTEM_PROMPT: lingua italiana, frontmatter, wikilinks
 
 - **Mai modificare** `.obsidian/` (config Obsidian) — è gestito dall'app, e Sync ufficiale ci mette sopra le mani.
 - **Mai modificare** `raw/` (allegati esterni immutabili) né `archive/` (snapshot read-only).
-- **Mai eseguire codice del prodotto** da qui — questa repo è solo doc. Il codice vive in `C:/srv/SheetBoss`.
+- **Mai eseguire codice del prodotto** da qui — questa repo è solo doc. Il codice vive in `C:/srv/Cosmos`.
 - **Mai duplicare informazioni** fra domini: una sola pagina canonica, le altre la linkano. Per pricing, KPI, milestone, naming la canonica è dichiarata in `index.md`.
 - **Mai inventare cartelle nuove** se ne esiste una equivalente. Per dubbi: chiedi.
 - **Mai usare conoscenza generale dell'LLM** in modalità QUERY se non per contesto secondario — la fonte è la wiki.
@@ -161,7 +161,7 @@ Tutte le skill seguono il SYSTEM_PROMPT: lingua italiana, frontmatter, wikilinks
 
 ## Contesto SaaS
 
-**Prodotto**: SheetBoss — scheduler turni AI per PMI italiane (es. ristoranti, retail, eventi). Solver greedy con esplorazione multi-seed (fino a 300), constraint hard/soft, export PDF.
+**Prodotto**: Cosmos — scheduler turni AI per PMI italiane (es. ristoranti, retail, eventi). Solver greedy con esplorazione multi-seed (fino a 300), constraint hard/soft, export PDF.
 
 **Stack tech** (riferimento, dettagli in `wiki/engineering/`):
 - Backend: **Flask** (Python) + SQLAlchemy + PostgreSQL multi-tenant

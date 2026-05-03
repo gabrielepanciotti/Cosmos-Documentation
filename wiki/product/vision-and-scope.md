@@ -10,7 +10,7 @@ sources: ""
 
 > Rendere la pianificazione dei turni di lavoro in contesti complessi un processo **ripetibile, verificabile e ottimizzato** — invece di un'arte personale fatta su Excel e WhatsApp.
 
-SheetBoss esiste perché la maggior parte dei software di scheduling si limita a essere "Excel sul web". Noi ribaltiamo il problema: non è un calendario da riempire, è un **motore di ottimizzazione** che genera lo schedule a partire da vincoli e preferenze, e lo dimostra.
+Cosmos esiste perché la maggior parte dei software di scheduling si limita a essere "Excel sul web". Noi ribaltiamo il problema: non è un calendario da riempire, è un **motore di ottimizzazione** che genera lo schedule a partire da vincoli e preferenze, e lo dimostra.
 
 ## Mission
 
@@ -22,7 +22,7 @@ SheetBoss esiste perché la maggior parte dei software di scheduling si limita a
 3. **Tracciare** ogni generazione (audit trail) con snapshot dei vincoli, autore, timestamp.
 4. **Spiegare** ogni decisione (explainability): perché questo lavoratore? Perché non eligibile? Quale alternativa?
 
-## Cosa SheetBoss È
+## Cosa Cosmos È
 
 - Un **motore di ottimizzazione constraint-based** per scheduling complesso.
 - Un sistema con **report dimostrabili** (proof-like): non solo output, ma verifica e tracciabilità.
@@ -30,7 +30,7 @@ SheetBoss esiste perché la maggior parte dei software di scheduling si limita a
 - Multi-tenant con **isolamento rigoroso** (tenant_id da auth, mai dal payload).
 - Versioning + audit trail end-to-end.
 
-## Cosa SheetBoss NON È
+## Cosa Cosmos NON È
 
 - Non è "Excel sul web".
 - Non è un generatore AI random senza vincoli.
@@ -68,7 +68,7 @@ SheetBoss esiste perché la maggior parte dei software di scheduling si limita a
 
 ## Pitch in 1 frase
 
-> "SheetBoss è un sistema per pianificare turni in contesti complessi (festival, eventi, alta stagione hospitality): inserisci lavoratori, disponibilità e regole — genera uno schedule ottimizzato e consegna un report che dimostra che gli hard constraint sono rispettati e le preferenze soft ottimizzate."
+> "Cosmos è un sistema per pianificare turni in contesti complessi (festival, eventi, alta stagione hospitality): inserisci lavoratori, disponibilità e regole — genera uno schedule ottimizzato e consegna un report che dimostra che gli hard constraint sono rispettati e le preferenze soft ottimizzate."
 
 ---
 

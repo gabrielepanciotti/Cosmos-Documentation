@@ -8,7 +8,7 @@ sources: "[[../../raw/2026-04-25_pre-restructure/docs/09-roadmap.md]]"
 
 Catalogo completo di **tutte** le funzionalità: presenti, in sviluppo, pianificate, future. Aggiornato al 2026-04-26.
 
-> **Nota**: la lista canonica delle priorità di sviluppo è in `C:/srv/SheetBoss/.claude/docs/backlog.md`. Questo documento è la **vista business** del catalogo (non lista task tecnici).
+> **Nota**: la lista canonica delle priorità di sviluppo è in `C:/srv/Cosmos/.claude/docs/backlog.md`. Questo documento è la **vista business** del catalogo (non lista task tecnici).
 
 ---
 

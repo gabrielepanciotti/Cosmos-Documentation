@@ -10,7 +10,7 @@ sources: ""
 
 ## Struttura GDPR-compliant
 
-1. **Titolare del trattamento** — anagrafica completa SheetBoss SRL
+1. **Titolare del trattamento** — anagrafica completa Cosmos SRL
 2. **DPO** — se nominato (vedi [[gdpr-compliance]])
 3. **Categorie di dati raccolti**
    - Dati account (email, nome, password hashed)

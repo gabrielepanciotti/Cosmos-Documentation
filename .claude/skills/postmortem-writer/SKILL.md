@@ -1,6 +1,6 @@
 ---
 name: postmortem-writer
-description: Use when the user wants to write a blameless postmortem of an incident on SheetBoss. Triggers on "postmortem incidente X", "scrivi blameless postmortem", "post-mortem dell'incidente X", "writeup incidente Y", "RCA per X". Crea una nota in wiki/engineering/incidents/ (crea la cartella la prima volta) con frontmatter completo (severity, services_impacted, duration_minutes, root_cause_category), schema blameless (timeline, contributing factors, action items con owner+due_date, lezioni apprese), link a runbook coinvolti se esistono. Aggiorna index.md e log.md. Focus su sistemi, mai sulle persone.
+description: Use when the user wants to write a blameless postmortem of an incident on Cosmos. Triggers on "postmortem incidente X", "scrivi blameless postmortem", "post-mortem dell'incidente X", "writeup incidente Y", "RCA per X". Crea una nota in wiki/engineering/incidents/ (crea la cartella la prima volta) con frontmatter completo (severity, services_impacted, duration_minutes, root_cause_category), schema blameless (timeline, contributing factors, action items con owner+due_date, lezioni apprese), link a runbook coinvolti se esistono. Aggiorna index.md e log.md. Focus su sistemi, mai sulle persone.
 ---
 
 # postmortem-writer — Blameless postmortem
@@ -57,7 +57,7 @@ sources: ""
 
 # Incidents — Postmortem registry
 
-Registro dei postmortem di incidenti su SheetBoss. Tutti blameless (focus su sistemi, non persone).
+Registro dei postmortem di incidenti su Cosmos. Tutti blameless (focus su sistemi, non persone).
 
 Naming: `YYYY-MM-DD-titolo-breve.md`. Severity: SEV1/SEV2/SEV3.
 

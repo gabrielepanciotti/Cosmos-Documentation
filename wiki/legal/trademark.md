@@ -6,9 +6,9 @@ sources: ""
 
 # Marchio
 
-Status: **DA REGISTRARE**. Decisione strategica: **NO uso del nome "SheetBoss"** finalizzato. Probabile rebrand.
+Status: **DA REGISTRARE**. Decisione strategica: **NO uso del nome "Cosmos"** finalizzato. Probabile rebrand.
 
-> **Decisione presa** (2026-04-26): il nome "SheetBoss" probabilmente cambierà. Candidati attuali: **Cosmos**, **SolveShift**. Nessun deposito di marchio fatto finora — buona notizia, non c'è priorità da gestire.
+> **Decisione presa** (2026-04-26): il nome "Cosmos" probabilmente cambierà. Candidati attuali: **Cosmos**, **SolveShift**. Nessun deposito di marchio fatto finora — buona notizia, non c'è priorità da gestire.
 
 ---
 
@@ -73,7 +73,7 @@ Prima di scegliere il nome finale, **verificare obbligatoriamente**:
 
 Il sistema di classificazione internazionale Nice raggruppa i prodotti/servizi in 45 classi. Per un SaaS B2B di scheduling sono rilevanti:
 
-| Classe | Descrizione | Rilevanza per SheetBoss |
+| Classe | Descrizione | Rilevanza per Cosmos |
 |---|---|---|
 | **9** | Software (anche SaaS); apparecchi elettronici | ✅ **Obbligatoria** — protegge il prodotto software in sé |
 | **42** | Servizi tecnologici / informatici, SaaS, sviluppo software, hosting, design | ✅ **Obbligatoria** — protegge il servizio offerto |

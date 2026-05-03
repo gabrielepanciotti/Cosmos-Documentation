@@ -2,14 +2,14 @@
 
 ## Name
 
-**SheetBoss** — AI Shift Manager SaaS.
+**Cosmos** — AI Shift Manager SaaS.
 
 Related concepts used during ideation:
 - Workshift Manager, Worksheet Manager, Shift Manager
 - "AI Shift Manager" (evolved SaaS definition for events/festivals)
 - "AI Database Agent" (parallel concept — agent that creates/fills databases from conversations; later repositioned onto shift scheduling domain)
 
-No alternative brand names were finalized beyond "SheetBoss".
+No alternative brand names were finalized beyond "Cosmos".
 
 ## Vision
 
@@ -39,13 +39,13 @@ Natural evolution: from sheet automations → **full SaaS platform** with databa
 
 ## Positioning
 
-### What SheetBoss IS
+### What Cosmos IS
 - A **constraint-based decision/optimization engine** for complex shift scheduling
 - A "proof-like report" system: not just output, but verification and traceability
 - Designed for **non-standard contexts**: festivals, multi-day events, overnight shifts, peak seasons, temporary staff
 - Full versioning and audit trail
 
-### What SheetBoss is NOT
+### What Cosmos is NOT
 - Not "just Excel on the web"
 - Not a random AI-based shift generator without constraints
 - Not (in MVP) a payroll or full HR system
@@ -60,7 +60,7 @@ Natural evolution: from sheet automations → **full SaaS platform** with databa
 
 ## Elevator Pitch
 
-> "SheetBoss is a system for planning shifts in complex contexts (festivals, events, peak seasons): enter workers, availability, and rules — it generates an optimized schedule and delivers a report proving that hard constraints are met and soft preferences are optimized."
+> "Cosmos is a system for planning shifts in complex contexts (festivals, events, peak seasons): enter workers, availability, and rules — it generates an optimized schedule and delivers a report proving that hard constraints are met and soft preferences are optimized."
 
 ## Taglines
 

@@ -1,11 +1,11 @@
 ---
 name: adr-writer
-description: Use when the user wants to register an architectural decision for SheetBoss. Triggers on "ADR per X", "decisione architetturale su Y", "registra decisione Z", "scrivi ADR", "decision record per X". Crea una nota in wiki/synthesis/ (cartella decisioni cross-dominio) con naming YYYY-MM-DD_decision-titolo-kebab.md, frontmatter ADR-style (status, deciders, supersedes opzionale), formato Michael Nygard (Context, Decision, Consequences, Alternatives Considered), wikilinks alle pagine engineering/product impattate. Mantiene un indice cronologico in wiki/synthesis/.
+description: Use when the user wants to register an architectural decision for Cosmos. Triggers on "ADR per X", "decisione architetturale su Y", "registra decisione Z", "scrivi ADR", "decision record per X". Crea una nota in wiki/synthesis/ (cartella decisioni cross-dominio) con naming YYYY-MM-DD_decision-titolo-kebab.md, frontmatter ADR-style (status, deciders, supersedes opzionale), formato Michael Nygard (Context, Decision, Consequences, Alternatives Considered), wikilinks alle pagine engineering/product impattate. Mantiene un indice cronologico in wiki/synthesis/.
 ---
 
 # adr-writer — Architecture Decision Record
 
-Registra una decisione architetturale (o di prodotto/business strutturale) seguendo il formato Michael Nygard adattato al vault SheetBoss. Le decisioni vivono in `wiki/synthesis/` (la cartella già definita per "analisi cross-dominio, decisioni") con naming `YYYY-MM-DD_decision-<titolo-kebab>.md`.
+Registra una decisione architetturale (o di prodotto/business strutturale) seguendo il formato Michael Nygard adattato al vault Cosmos. Le decisioni vivono in `wiki/synthesis/` (la cartella già definita per "analisi cross-dominio, decisioni") con naming `YYYY-MM-DD_decision-<titolo-kebab>.md`.
 
 ## Quando partire
 

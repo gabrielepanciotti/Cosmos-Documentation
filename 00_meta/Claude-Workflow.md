@@ -95,7 +95,7 @@ Questo file mappa **trigger naturali** in italiano alle skill custom installate 
 - "aggiorna la todolist da ClickUp"
 - "sync PM tool"
 
-**Cosa fa:** usa l'MCP ClickUp globale per leggere task del workspace SheetBoss e aggiornare `wiki/operations/clickup-todolist.md` (canonica). Mantiene formato esistente del file. Solo `pull` di default — push solo su richiesta esplicita.
+**Cosa fa:** usa l'MCP ClickUp globale per leggere task del workspace Cosmos e aggiornare `wiki/operations/clickup-todolist.md` (canonica). Mantiene formato esistente del file. Solo `pull` di default — push solo su richiesta esplicita.
 
 **Esempio reale:**
 > "Sincronizza la todolist da ClickUp"

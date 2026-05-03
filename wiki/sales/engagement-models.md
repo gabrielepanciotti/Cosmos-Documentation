@@ -6,7 +6,7 @@ sources: ""
 
 # Modelli di Ingaggio Cliente
 
-I diversi percorsi attraverso cui un cliente entra in relazione commerciale con SheetBoss. Ogni modello ha sales motion, costi, ARPA e tempo di chiusura diversi.
+I diversi percorsi attraverso cui un cliente entra in relazione commerciale con Cosmos. Ogni modello ha sales motion, costi, ARPA e tempo di chiusura diversi.
 
 ---
 
@@ -145,7 +145,7 @@ I diversi percorsi attraverso cui un cliente entra in relazione commerciale con 
 
 **Modello**:
 - CdL ha **console multi-tenant gratuita** per gestire i suoi clienti
-- CdL referenzia SheetBoss → revenue share **15-20%** ricorrente sulla subscription
+- CdL referenzia Cosmos → revenue share **15-20%** ricorrente sulla subscription
 - CdL può fare implementation per conto del cliente (ARPA aggiuntivo)
 
 **Vantaggio strategico**: CAC ≈ 0 (acquisizione delegata), il CdL riduce switching cost (paga lui per usarlo, il cliente non sente attrito).

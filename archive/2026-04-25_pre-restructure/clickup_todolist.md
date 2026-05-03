@@ -1,6 +1,6 @@
-# SheetBoss — ClickUp Todolist
+# Cosmos — ClickUp Todolist
 
-> Folder: **SheetBoss** (ID: `901515273343`)
+> Folder: **Cosmos** (ID: `901515273343`)
 > Workspace: VUS COM (`90152063849`)
 > Ultimo aggiornamento: 2026-03-22
 
@@ -79,5 +79,5 @@
 
 ## Note
 - Tutti i task sono assegnati a Gabriele Panciotti
-- Lo sviluppo (develop) è gestito separatamente tramite GitHub Issues nel repo `C:/srv/SheetBoss`
+- Lo sviluppo (develop) è gestito separatamente tramite GitHub Issues nel repo `C:/srv/Cosmos`
 - La documentazione tecnica è in `docs/`, quella business in `business/`
