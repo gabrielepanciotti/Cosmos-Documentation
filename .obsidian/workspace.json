@@ -11,10 +11,10 @@
             "id": "779f2470d4680959",
             "type": "leaf",
             "state": {
-              "type": "empty",
+              "type": "graph",
               "state": {},
-              "icon": "lucide-file",
-              "title": "Nuova scheda"
+              "icon": "lucide-git-fork",
+              "title": "Vista grafo"
             }
           },
           {
@@ -45,8 +45,7 @@
               "title": "log"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -205,8 +204,9 @@
       "bases:Crea nuova Base": false
     }
   },
-  "active": "824c7eff33cd2f79",
+  "active": "779f2470d4680959",
   "lastOpenFiles": [
+    "wiki/log.md",
     "wiki/log.md.tmp.41784.1777202952458",
     "wiki/index.md.tmp.41784.1777202932295",
     "wiki/marketing/visual-identity.md",
@@ -223,7 +223,6 @@
     "wiki/product/project-summary.md.tmp.41784.1777202580564",
     "wiki/customers/personas.md.tmp.41784.1777202521970",
     "wiki/finance/unit-economics.md",
-    "wiki/finance/unit-economics.md.tmp.41784.1777202423261",
     "wiki/finance/business-plan.md",
     "wiki/finance/funding-roadmap.md",
     "wiki/legal/ccnl-compliance.md",
