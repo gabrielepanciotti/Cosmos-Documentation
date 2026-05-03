@@ -1,243 +1,133 @@
 ---
 tags: [engineering, database, schema, postgres, alembic]
 created: 2026-04-25
+updated: 2026-05-03
 sources: ""
 ---
 
-# 03 — Database Schema
+# Database Schema
 
-**Engine**: PostgreSQL 16 | **DB**: sheetboss_dev | **User**: sheetboss | **Port**: 5434
-**ORM**: SQLAlchemy 2.0 | **Migrations**: Alembic (15 versions, 2 duplicate legacy)
+**Engine**: PostgreSQL 16
+**ORM**: SQLAlchemy 2.0 sync
+**Migrazioni**: Alembic, 46 versioni (head `z1a2b3c4d5e6`)
+**Modelli totali**: 40 (post DB audit cleanup)
 
-All tables: UUID PK, `created_at`/`updated_at`, multi-tenant via `tenant_id`.
+Tutte le tabelle: UUID PK, `created_at`/`updated_at`, multi-tenancy via `tenant_id`. Tutte le colonne `DateTime` usano `DateTime(timezone=True)` (TIMESTAMPTZ).
 
----
-
-## Core Tables
-
-### tenants
-Root multi-tenancy entity.
-
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| name | String | Tenant name |
-
-**Relations**: 1:N → users, roles, workers, schedules, activities
-
-### users
-Authenticated users.
-
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| tenant_id | UUID | FK → tenants.id |
-| email | String | Unique per tenant |
-| password_hash | String | bcrypt |
-| first_name, last_name | String | |
-| role | String | 'admin' \| 'user' |
-
-**Constraint**: `uq_tenant_email` (tenant_id, email)
-
-### roles
-Job roles (e.g., Nurse, Cashier).
-
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| tenant_id | UUID | FK → tenants.id |
-| name | String | Role name |
-
-**Constraint**: `uq_tenant_role_name` (tenant_id, name)
-
-### workers
-Schedulable units.
-
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| tenant_id | UUID | FK → tenants.id |
-| first_name, last_name | String | |
-| max_daily_hours | Float | Default 8 |
-| max_weekly_hours | Float | Default 40 |
-| min_weekly_hours | Float | Minimum weekly hours |
-| min_rest_hours | Float | Default 11 |
-| min_rest_days | Integer | Minimum rest days |
-| min_shift_duration | Float | Minimum shift duration |
-| max_consecutive_days | Integer | Default 6 |
-| max_consecutive_nights | Integer | Default 3 |
-| max_shifts_per_day | Integer | Default 1 |
-| can_work_nights | Boolean | Default true |
-| can_work_weekends | Boolean | Default true |
-| priority_weight | Float | Priority weight |
-
-**Relations**: 1:N → availabilities, assignments, role_skills
+> [!info] Source of truth tecnico: `backend/app/models.py`. Questa pagina è la vista editoriale del modello dati — nomi colonne, tipi e dettagli di runtime vivono nel codice e in `.claude/docs/database.md` del repo.
 
 ---
 
-## Activity Architecture (post-MVP0)
+## Aree del modello
 
-### activities
-Business entity (e.g., store, department).
+### Multi-tenancy core
+- **tenants** — entità radice. Subscription stato/scadenza/billing cycle/auto-renew/cancellazione, payment status e metodo, plan attivo, hosting region.
+- **users** — utenti autenticati. `tenant_id` opzionale solo per superadmin. Ruolo globale (`admin`/`manager`/`viewer`/`worker`), `worker_id` FK opzionale per linkare account a un Worker, `onboarding_completed`, `password_changed_at` (token-revocation), `last_login_at`.
+- **user_activities** — scope per attività singola. Permette di restringere o ridefinire il ruolo per un'attività specifica (manager/viewer). Assenza di righe = scope tenant-wide del ruolo globale.
 
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| tenant_id | UUID | FK |
-| user_id | UUID | FK → users.id |
-| name | String | |
-| description | String | |
-| timezone | String | |
-| opening_time, closing_time | Time | Operating hours |
+### Anagrafiche operative
+- **roles** — ruoli lavorativi per tenant.
+- **workers** — unità schedulabili con tutti i constraint (max daily/weekly hours, min rest, max consecutive, max shifts/day, can_work_nights, can_work_weekends, priority weight).
+- **worker_role_skills** — competenza worker per ruolo (livello 1-5).
+- **availabilities** — finestre disponibilità lavoratori (preferred / unavailable).
 
-**Relations**: 1:N → configurations, activity_workers, activity_roles, drafts, results
+### Activity architecture
+- **activities** — entità business (negozio, reparto). Container per workers, ruoli, configurazioni e generazioni.
+- **activity_configurations** — configurazioni di scheduling per attività (orari, giorni chiusura, vincoli globali, regole turno).
+- **activity_workers**, **activity_roles** — link many-to-many con constraint di unicità.
 
-### activity_configurations
-Scheduling configuration per activity.
+### Profili contrattuali e compliance
+- **contract_profiles** — profili CCNL con limiti normativi (max daily/weekly, min rest, max consecutive). Engine CCNL applica override prima della generazione.
+- **worker_certifications** — certificazioni lavoratori con scadenze (HACCP, BLS, antincendio, ecc.).
 
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| activity_id | UUID | FK → activities.id |
-| name | String | Configuration name |
-| is_default | Boolean | |
-| schedule_type | String | |
-| opening_time, closing_time | Time | |
-| closed_days | JSON | Closed days |
-| global_min_rest_hours | Float | |
-| global_min_rest_days | Integer | |
-| global_min_shift_duration | Float | |
-| global_max_shifts_per_day | Integer | |
+### Draft e Result
+- **draft_schedules** — bozze del Builder. Form data come JSONB (form completo serializzato), `availability_preset_id` FK al preset usato, `is_temporary` + `expires_at` per draft volatili.
+- **draft_availabilities**, **draft_requirement_patterns** — disponibilità e fabbisogni specifici della bozza.
+- **availability_presets**, **soft_weight_presets**, **constraint_presets** — preset riutilizzabili (sistema + utente).
+- **results** — risultato generazione. `config_snapshot` JSONB della configurazione usata, runtime, seed.
+- **combinations** — singola variante di soluzione (rank, objective score, coverage, fairness, total hours, total violations).
+- **combination_assignments** — assegnazioni puntuali (worker, role, start, end).
 
-### activity_workers / activity_roles
-Link tables: worker ↔ activity and role ↔ activity.
+### Self-service signup, onboarding e attivazione
+- **pending_signups** — richieste di registrazione self-service in attesa di conferma email. Status: pending / confirmed / expired.
+- **account_activation_tokens** — token sha256-hashed per attivazione account worker invitato (TTL 72h, single-use).
+- **email_log** — audit di ogni email inviata (provider, destinatario, oggetto, status, timestamp). Mai contenuto del body per privacy.
 
-| Table | Columns | Constraint |
-|-------|---------|-----------|
-| activity_workers | activity_id (FK), worker_id (FK) | `uq_activity_worker` |
-| activity_roles | activity_id (FK), role_id (FK) | `uq_activity_role` |
+### Schedule pubblicati e workflow turni
+- **published_schedules** — turni pubblicati ai lavoratori (snapshot da una combination).
+- **recurring_schedules**, **recurring_periods**, **recurring_overrides** — schedule ricorrenti weekly/biweekly/monthly/annual con override per singolo periodo.
+- **shift_swap_requests**, **shift_bidding_offers**, **shift_bidding_applications** — peer-to-peer swap e shift bidding.
+- **attendance_entries** — timbrature GPS lavoratori vs turni pianificati.
+- **availability_requests** — richieste cambio disponibilità da viewer/worker.
 
----
+### AI chat e notifiche
+- **ai_chat_conversations**, **ai_chat_messages** — storico conversazioni con assistente Claude API, scoped per tenant + utente.
+- **notifications** — notifiche in-app polling.
+- **rate_limit_buckets** — token bucket per rate limiting endpoint critici.
 
-## Scheduling Tables (legacy MVP0 path)
+### Finance e operations
+- **finance_categories**, **labor_cost_entries** — categorie finanziarie e voci di costo del lavoro per periodo.
+- **revenue_entries** — dati revenue (importazione manuale o POS webhook).
+- **logbook_entries** — logbook digitale manager con campi qualitativi.
+- **pos_integrations** — configurazioni integrazione POS (stub, webhook ricezione).
 
-### schedules
-Schedule event container.
-
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| tenant_id | UUID | FK |
-| event_name | String | |
-| status | String | 'draft' \| 'published' |
-| created_by | UUID | FK → users.id |
-
-### schedule_versions
-Single generated solution.
-
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| schedule_id | UUID | FK → schedules.id |
-| version_number | Integer | |
-| objective_score | Float | |
-| coverage_rate | Float | |
-| fairness_index | Float | |
-| runtime_ms | Integer | |
-| seed | Integer | RNG seed |
-
-### shift_requirements / shift_assignments / constraint_snapshots
-Demand slots, worker-to-shift assignments, and audit payload snapshots.
+### Audit e governance
+- **audit_log** — tracking azioni sensibili (login, change password, generazione schedule, publish, impersonation, cambio piano, ecc.). Una sola fonte di verità per audit cross-dominio.
 
 ---
 
-## Draft & Result Tables (activity-based path)
+## Decisioni di schema rilevanti
 
-### draft_schedules
-User-saved schedule drafts.
-
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| tenant_id | UUID | FK |
-| user_id | UUID | FK → users.id |
-| activity_id | UUID | FK (nullable) |
-| name | String | |
-| form_data | JSON | Complete Builder form state |
-| is_temporary | Boolean | |
-| expires_at | DateTime | |
-
-### draft_availabilities
-Draft-specific availability entries (worker_id, start/end, type).
-
-### draft_requirement_patterns
-Recurring requirement patterns (role_id, pattern_type, start/end time, required_workers, priority, specific_days, custom_dates).
-
-### results
-Schedule generation result.
-
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| activity_id | UUID | FK |
-| draft_id | UUID | FK |
-| event_name | String | |
-| start_date, end_date | Date | Nullable |
-| config_snapshot | JSON | Configuration used |
-| total_combinations | Integer | |
-| generation_time_ms | Integer | |
-| solver_seed | Integer | |
-
-### combinations
-Single solution variant within a result.
-
-| Column | Type | Note |
-|--------|------|------|
-| id | UUID | PK |
-| result_id | UUID | FK → results.id |
-| rank | Integer | Position by score |
-| objective_score | Float | |
-| coverage_rate | Float | |
-| fairness_index | Float | |
-| total_hours | Float | |
-| total_violations | Integer | |
-
-### combination_assignments
-Individual assignments: combination_id, worker_id, role_id, start_datetime, end_datetime.
+| Decisione | Motivazione |
+|---|---|
+| **TIMESTAMPTZ ovunque** | Allineamento timezone: il client manda timezone-aware, il server salva timezone-aware. Helper `utcnow()` rimpiazza `datetime.utcnow` deprecato. |
+| **UUID PK su tutte le tabelle** | Nessuna collisione cross-tenant, sicurezza by default, integrazione con sistemi esterni. |
+| **JSONB per dati semi-strutturati** | `draft_schedules.form_data`, `results.config_snapshot`, `activity_configurations.closed_days` — flessibilità senza migrazioni continue. |
+| **`tenant_id` denormalizzato sulle tabelle pivot** (es. user_activities) | Permette filtri cross-tenant veloci con un solo indice. |
+| **Soft delete (`deleted_at`)** sulle entità principali | Evita perdita storica accidentale, supporta undo. |
+| **CASCADE su FK figlio** (DraftAvailability → Draft, CombinationAssignment → Combination) | Deletion atomica delle gerarchie temporanee. |
+| **CheckConstraint su ruoli e periodi** | Vincoli enforced lato DB (es. `user_activities.role IN ('manager','viewer')`). |
+| **Helper `create_tenant_with_admin` condiviso** | Invarianti `billing_cycle/auto_renew/payment_status` enforced una volta — vedi [[engineering/architecture]]. |
 
 ---
 
-## Supporting Tables
+## DB audit cleanup (2026-04, baseline corrente)
 
-### worker_role_skills
-Worker competency per role (skill_level 1-5). Constraint: `uq_worker_role`.
+Pulizia significativa eseguita prima di chiudere MVP1:
 
-### soft_weight_presets
-Preset configurations for soft weights (system + user-defined). Contains all weight columns (fairness, preference, skill_match, pairing, continuity, etc.) with defaults.
-
-### availabilities
-Worker availability windows: worker_id, start/end datetime, type ('unavailable' | 'preferred').
+- **6 modelli legacy rimossi**: `Schedule`, `ScheduleVersion`, `ShiftRequirement`, `ShiftAssignment`, `ConstraintSnapshot`, `Availability` (vecchia versione, non quella per worker). Tutti inutilizzati dopo l'introduzione dell'activity-based architecture.
+- **Standardizzazione TIMESTAMPTZ** su tutte le colonne `DateTime`.
+- **Worker hour columns** convertite da `Integer` a `Float` per supportare valori frazionari (es. 7.5h).
+- **Aggiunto `updated_at`** a 6 tabelle che ne erano sprovviste (DraftAvailability, DraftRequirementPattern, Combination, CombinationAssignment, Notification, EmailLog).
+- **Aggiunto `ondelete=CASCADE`** sulle FK delle gerarchie temporanee.
+- **Rinominati CheckConstraint** con prefisso coerente (`ck_<table>_<purpose>`).
+- **Stato finale**: 40 modelli (era ~46 prima), tutti i test passano.
 
 ---
 
-## Alembic Migrations (15 versions)
+## Migrazioni Alembic
 
-| # | Description |
-|---|-------------|
-| 1 | Initial schema (core tables) |
-| 2 | DraftSchedule table |
-| 3 | User profile fields |
-| 4 | Global rest days, max shifts |
-| 5 | Draft is_temporary + expires_at |
-| 6 | ActivityConfiguration table |
-| 7 | WorkerRoleSkill table |
-| 8 | User.role field |
-| 9 | ActivityConfiguration (duplicate legacy — do not touch) |
-| 10 | Activity + Result + Combination tables |
-| 11 | WorkerRoleSkill (duplicate legacy — do not touch) |
-| 12 | Worker.min_weekly_hours |
-| 13 | ActivityWorker min_weekly_hours extension |
-| 14 | Result dates nullable |
-| 15 | SoftWeightPreset table |
+46 versioni totali. Coppie di migrazioni storiche duplicate (#9 e #11) sono note bug legacy — **non toccare** per non rompere lo storico applicato sui DB di produzione.
 
-**Warning**: Migrations #9 and #11 are duplicates — legacy, do not modify.
+Le ultime migrazioni significative coprono:
+
+| Tema | Versioni recenti |
+|---|---|
+| User onboarding (`onboarding_completed`) | `bb1c2d3e4f5g_add_onboarding_completed_to_users` |
+| Account activation token | `<sha>_add_account_activation_token` |
+| Email log | `<sha>_add_email_log` |
+| Subscription billing cycle + cancelled_at | `<sha>_add_subscription_billing_fields` |
+| Last login tracking | `w1a2b3c4d5e6_add_last_login_at_to_users` |
+| DB audit cleanup | `b4c5d6e7f8a9_db_audit_cleanup` (drop legacy + TIMESTAMPTZ + CASCADE) |
+| Pending signup self-service | `<sha>_add_pending_signups` |
+
+> [!note] Source of truth dei file migrazione: `backend/migrations/versions/` nel repo. Quando si crea una migrazione nuova, generare con `alembic revision --autogenerate -m "..."` e validare lo SQL prima di committare.
+
+---
+
+## Pagine collegate
+
+- [[engineering/architecture]]
+- [[engineering/api-reference]]
+- [[engineering/auth-and-security]]
+- [[engineering/scheduler-engine]]

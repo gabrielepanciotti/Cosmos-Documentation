@@ -1,133 +1,170 @@
 ---
 tags: [engineering, architecture, stack, patterns]
 created: 2026-04-25
+updated: 2026-05-03
 sources: ""
 ---
 
-# 02 — Architecture
+# Architecture
 
 ## Overview
 
-SaaS multi-tenant for shift scheduling. The user configures workers, roles, constraints, and requirements via a wizard (Builder), the greedy solver generates optimized solutions, results are visualized and exported.
+SaaS multi-tenant per scheduling turni. L'utente configura attività, lavoratori, ruoli, vincoli e fabbisogni tramite un wizard (Builder); un solver greedy deterministico genera soluzioni ottimizzate; i risultati vengono visualizzati e esportati.
 
-## Main Data Flow
+## Stack
 
-```
-Login → JWT token in localStorage
-    ↓
-Builder (7 sections) → Configure event, workers, roles, availability, requirements, constraints, weights
-    ↓
-POST /api/v1/mvp/generate → Full payload
-    ↓
-SchedulerService → Validate payload, multi-seed exploration (up to 300 seeds)
-    ↓
-SchedulerEngine.solve() per seed:
-  1. _sort_requirements (day+time based)
-  2. _get_eligible_workers (role + availability + night/weekend filter)
-  3. _rank_workers_for_requirement (feature vector + penalty → score)
-  4. _can_assign (hard constraint check)
-  5. _diversify_ranked_workers (shuffle band ±0.15 for variety)
-  6. Assign best worker → repeat
-    ↓
-Deduplication by signature (worker IDs + hours ±0.01)
-    ↓
-DB persistence (Result + Combination + CombinationAssignment)
-    ↓
-Response → Top N generations, by_worker/by_day tables, hard report, soft metrics
-    ↓
-Results page → Visualization, PDF export
-```
+| Strato | Tecnologia | Note |
+|---|---|---|
+| Backend | **FastAPI (async-capable)** root + Flask montato come WSGI stub transitorio | Migrazione strangler fig completata: 25/25 blueprint migrati. Test 134/134 passed. |
+| ORM e DB | SQLAlchemy 2.0 sync, PostgreSQL 16 | Handler FastAPI sync girano in threadpool — zero rewrite delle query. Async/asyncpg rimandato (workload CPU-bound). |
+| Auth | JWT Bearer in header `Authorization`, cookie httpOnly come fallback transitorio | Frontend invia entrambi; cookie path verrà rimosso post-validazione produzione. |
+| Solver | Greedy deterministico puro Python | Niente OR-Tools — esplorazione multi-seed (fino a 300), top 100. |
+| Frontend | React 18 + Vite + Tailwind | Multi-tema, i18n EN/IT. |
+| Email | Provider switchable via env `EMAIL_PROVIDER` | `msgraph` (Microsoft Graph) \| `gcloud` (Gmail API + Service Account) \| `none` (mock). |
+| Container | Docker Compose | Dev: solo DB su Docker; backend e frontend locali. Prod: tutto su Docker. |
 
-## Architectural Patterns
+## Migrazione Flask → FastAPI
 
-| Pattern | Implementation |
-|---------|---------------|
-| App Factory | `create_app()` in `backend/app/__init__.py` |
-| Blueprint per domain | auth, mvp, drafts, results, profile, weight_presets |
-| Service layer | `SchedulerService` orchestrates solver + DB |
-| Multi-tenancy | Every record has `tenant_id`, query-level isolation |
-| UUID PK | All tables use UUID as primary key |
-| Activity-based | Groups workers/roles/configurations per business activity |
+Approccio strangler fig completato. Decisioni chiave:
 
-## Architectural Decisions
+- **Root ASGI**: `backend/app_api/__init__.py::create_app()` costruisce una `FastAPI`, registra i router migrati, poi monta l'intera Flask app via `a2wsgi.WSGIMiddleware` su `/`. Starlette matcha in ordine di registrazione: i router FastAPI vanno inclusi **prima** del mount Flask (catch-all).
+- **DB sync mantenuto**: SQLAlchemy `Session` + `sessionmaker` sullo stesso engine Flask-SQLAlchemy. Decisione presa per evitare riscrittura di ~10k LOC di query con guadagno marginale su workload CPU-bound (il collo di bottiglia è il solver, non il DB).
+- **Auth in transizione**: `auth.py` è stato uno degli ultimi moduli migrati per via dei tre middleware `before_request` legacy (token-revocation tramite `password_changed_at`, tenant-disabled + subscription-expired, CSRF double-submit). Configurazione `JWT_TOKEN_LOCATION=['headers','cookies']` permette al frontend di passare al Bearer senza rompere blueprint non ancora migrati.
+- **Entrypoint**:
+  - Dev: `uvicorn asgi:app --host 0.0.0.0 --port 8010 --reload`
+  - Prod: `gunicorn --worker-class uvicorn.workers.UvicornWorker --config gunicorn.conf.py asgi:app`
+  - `wsgi.py` ancora presente per rollback rapido (non più raggiungibile via dev/prod).
 
-| Decision | Motivation |
-|----------|-----------|
-| Flask (not FastAPI) | Simplicity, sync is sufficient for batch scheduling |
-| Greedy (not OR-Tools CP-SAT) | Fast MVP, OR-Tools planned as future evolution |
-| JWT in localStorage | Simplicity for SPA, migration to httpOnly cookies planned |
-| Multi-generation exploration | Explore solution space with different seeds for variety |
-| Signature deduplication | Avoid identical solutions from different seeds |
+> [!note] Stato finale: 25/25 blueprint migrati. Il test `tests/test_asgi_mount.py` è il guardiano dell'architettura — verifica che FastAPI vinca sul mount Flask, che le rotte non migrate restino raggiungibili, che `openapi.json` non riveli rotte Flask. La rimozione completa di Flask e `wsgi.py` è in fase di cleanup (issue dedicato in backlog).
 
-## Project Structure
+## Domini API esposti
+
+Lista non esaustiva dei router FastAPI in `backend/app_api/routers/`:
+- **auth, signup, onboarding** — autenticazione, registrazione self-service, onboarding wizard
+- **admin** — gestione tenant e impersonation per superadmin
+- **subscription** — gestione self-service abbonamento corrente
+- **profile** — gestione attività, lavoratori, ruoli, configurazioni
+- **mvp, drafts, results** — generazione, bozze e risultati schedule
+- **availabilities, availability_requests** — disponibilità lavoratori
+- **constraint_presets, weight_presets, contract_profiles, ccnl** — preset di configurazione e compliance contrattuale
+- **published_schedules, recurring** — turni pubblicati e schedule ricorrenti
+- **bidding, swap_requests, attendance, worker_portal** — self-service lato lavoratore
+- **finance** — labor cost, revenue, logbook
+- **notifications, in_app_notifications** — notifiche email e in-app
+- **ai_chat** — assistente conversazionale Claude API
+- **schema_introspection, health** — utility e health check
+
+Vista editoriale: vedi [[engineering/api-reference]].
+
+## Flusso dati principale
 
 ```
-SheetBoss/
-├── backend/
-│   ├── app/
-│   │   ├── __init__.py              # Application factory
-│   │   ├── extensions.py            # SQLAlchemy, JWT, Migrate
-│   │   ├── models.py                # 22 database models
-│   │   ├── seed.py                  # Dev seed script
-│   │   ├── api/v1/
-│   │   │   ├── auth.py              # Login/logout/me/users
-│   │   │   ├── mvp.py               # Generate schedule
-│   │   │   ├── drafts.py            # Draft CRUD
-│   │   │   ├── results.py           # Results + combinations + export
-│   │   │   ├── profile.py           # Activities, workers, roles, configs, presets
-│   │   │   └── weight_presets.py    # Soft weight presets
-│   │   ├── services/
-│   │   │   └── scheduler_service.py # Business logic orchestration
-│   │   └── solver/
-│   │       └── engine.py            # Greedy solver engine
-│   ├── migrations/versions/         # 15 Alembic migrations
-│   ├── tests/                       # Pytest test suite (78 tests)
-│   ├── requirements.txt
-│   └── wsgi.py
-├── frontend/
-│   ├── src/
-│   │   ├── pages/
-│   │   │   ├── Login.jsx
-│   │   │   ├── Builder.jsx          # 7-section wizard (~1700 lines)
-│   │   │   ├── Results.jsx          # Results overview
-│   │   │   ├── ResultsList.jsx      # List of generations
-│   │   │   ├── ResultDetail.jsx     # Single generation detail
-│   │   │   └── CombinationDetail.jsx
-│   │   ├── components/
-│   │   │   ├── builder/             # Builder section components
-│   │   │   ├── RequirementPatternForm.jsx
-│   │   │   └── WeightPresetSelector.jsx
-│   │   ├── i18n/translations.js     # EN/IT
-│   │   ├── App.jsx                  # Router
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-├── docker-compose.yml
-├── docker-compose.prod.yml
-├── menu.ps1                         # Interactive dev/prod menu
-└── .env / .env.production
+Login (JWT Bearer + cookie httpOnly transitorio)
+    |
+    v
+Builder (wizard 7 sezioni) → configurazione evento, attività, lavoratori, ruoli, disponibilità, fabbisogni, vincoli, pesi
+    |
+    v
+POST /api/v1/mvp/generate → payload completo
+    |
+    v
+SchedulerService → valida payload, esplorazione multi-seed (fino a 300)
+    |
+    v
+SchedulerEngine (per ogni seed):
+  1. ordina i fabbisogni per giorno + ora + priorità
+  2. filtra candidati per ruolo + disponibilità + flag notte/weekend
+  3. ranking candidati (feature vector + penalty → score, dinamico per multi-slot)
+  4. valida hard constraint
+  5. assegna best worker; partial-fill se necessario
+  6. repair pass best-effort
+    |
+    v
+Deduplicazione per signature (worker IDs + ore ±0.01) → top N per objective_score
+    |
+    v
+Persistenza DB (Result + Combination + CombinationAssignment)
+    |
+    v
+Risposta → top N generazioni, tabelle by_worker/by_day, hard report, soft metrics
+    |
+    v
+Pagine Results → visualizzazione, export PDF (client) o CSV (server)
 ```
 
-## Dependencies
+## Onboarding tenant + worker activation
 
-### Backend
-| Package | Version | Purpose |
-|---------|---------|---------|
-| Flask | 3.0.0 | Web framework |
-| SQLAlchemy | 2.0.23 | ORM |
-| Flask-Migrate | 4.0.5 | Alembic integration |
-| Flask-JWT-Extended | 4.6.0 | JWT authentication |
-| Flask-CORS | 4.0.0 | Cross-origin support |
-| psycopg2-binary | 2.9.9 | PostgreSQL driver |
-| gunicorn | 21.2.0 | WSGI server (prod) |
-| pytest | 7.4.3 | Testing |
+Quando un superadmin crea un nuovo tenant o un signup self-service viene confermato:
 
-### Frontend
-| Package | Version | Purpose |
-|---------|---------|---------|
-| React | 18.2.0 | UI framework |
-| react-router-dom | 6.20.0 | Client routing |
-| lucide-react | 0.294.0 | Icons |
-| jspdf | 4.2.0 | PDF export |
-| Vite | 5.0.8 | Build tool |
-| Tailwind CSS | 3.3.6 | Styling |
+```
+admin/superadmin POST /admin/tenants  (oppure POST /signup/confirm)
+    |
+    +--> create_tenant_with_admin (helper condiviso in services/signup_service.py)
+    |    crea Tenant + admin User (User.onboarding_completed=False)
+    |
+    +--> EmailService.send_tenant_welcome (best-effort, non blocca)
+                |
+                v
+admin login → JWT include onboarding_completed=False
+                |
+                v
+Frontend route guard → redirect /onboarding
+                |
+                v
+Stepper 4 step (A+B obbligatori, C+D skippabili)
+   +-----------+-----------+-----------+-----------+
+   |  Profile  |  Activity |   Roles   |  Workers  |
+   |   (req)   |    (req)  |   (skip)  |   (skip)  |
+   +-----------+-----------+-----------+-----------+
+        |          |           |           |
+        v          v           v           v
+   POST /onboarding/profile (Step A)
+   POST /onboarding/activity (Step B)
+   /profile/activities/:id/roles  (Step C, riusa endpoint esistente)
+   /profile/activities/:id/workers (Step D, riusa endpoint esistente)
+   + opzionale invite-user per ogni worker (crea User inattivo + token attivazione)
+        |
+        v
+   POST /onboarding/complete → User.onboarding_completed=True
+        |
+        v
+   Auth dependency rimuove guard 403 ONBOARDING_REQUIRED
+```
+
+**Worker invitation**: il flusso `invite-user` crea uno User inattivo linkato al worker (FK `worker_id`), genera un `AccountActivationToken` sha256-hashed (TTL 72h, single-use), e invia email con link `/activate?token=...`. Il worker clicca, imposta la password, l'account passa a `is_active=true`.
+
+**Helper condiviso** `create_tenant_with_admin` in `services/signup_service.py` è l'unica fonte di verità per la creazione `Tenant + admin User`. Usato sia dal path superadmin sia dal path self-service. Discrimina trial 30 giorni (admin-created) vs trial 7 giorni (signup) tramite parametro esplicito `trial_days`.
+
+## Pattern architetturali
+
+| Pattern | Implementazione |
+|---|---|
+| App factory | `create_app()` in `backend/app_api/__init__.py` (FastAPI) e `backend/app/__init__.py` (Flask stub) |
+| Router per dominio | 25+ router FastAPI in `app_api/routers/` |
+| Service layer | `SchedulerService`, `SignupService`, `EmailService`, `AccessService` |
+| Multi-tenancy | `tenant_id` su ogni record, isolamento a livello query, mai dal payload client |
+| UUID PK | Tutte le tabelle |
+| Activity-based | Lavoratori, ruoli e configurazioni raggruppati per attività di business |
+| Helper condivisi cross-path | `create_tenant_with_admin` (signup + admin), invarianti enforced una volta sola |
+| Email provider abstraction | Switch via env, mock fallback automatico |
+
+## Decisioni architetturali
+
+| Decisione | Motivazione |
+|---|---|
+| FastAPI come root ASGI (Flask come mount transitorio) | Migrazione strangler fig: rotte critiche già async-capable senza big-bang. |
+| DB SQLAlchemy sync (no AsyncSession) | Workload CPU-bound (solver) — zero rewrite, FastAPI esegue handler sync in threadpool. |
+| JWT Bearer canonico + cookie httpOnly transitorio | Path di migrazione sicuro: frontend supporta entrambi, cookie verrà rimosso dopo validazione prod. |
+| Greedy deterministico (no OR-Tools) | MVP veloce, latency prevedibile. OR-Tools CP-SAT come opzione futura per casi grandi (issue dedicato). |
+| Helper `create_tenant_with_admin` condiviso | Invarianti su `billing_cycle`, `auto_renew`, `payment_status` mantenute in un solo posto — evita drift fra signup e admin path. |
+| Email provider switchable | Indipendenza da vendor lock-in (Microsoft vs Google). Mock provider per dev locale e CI. |
+| Multi-generation con seed deterministici | Esplora lo spazio delle soluzioni con varietà; deduplicazione per signature evita duplicati. |
+
+## Pagine collegate
+
+- [[engineering/database-schema]]
+- [[engineering/api-reference]]
+- [[engineering/scheduler-engine]]
+- [[engineering/auth-and-security]]
+- [[engineering/frontend]]
+- [[engineering/deployment]]

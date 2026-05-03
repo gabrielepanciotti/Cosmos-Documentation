@@ -42,3 +42,7 @@ Formato: `YYYY-MM-DD HH:MM | MODALITÀ | descrizione | file toccati (N)`
 - `2026-04-26 19:15 | EDIT | Creato marketing/messaging.md (value prop canonica, taglines, headline, obiezioni, narrative) | 1 file`
 - `2026-04-26 19:30 | EDIT | Creato marketing/visual-identity.md (brief design post-naming) | 1 file`
 - `2026-04-26 19:45 | EDIT | Aggiornato wiki/index.md con tutti i nuovi documenti + sezione "Decisioni aperte" | 1 file`
+
+## 2026-05-03
+
+- `2026-05-03 17:59 | SYNC-FROM-CODE | engineering: riscritte 7 pagine in italiano allineate a stato attuale (FastAPI root ASGI 25/25 blueprint, JWT Bearer+cookie, RBAC ibrido, onboarding wizard, self-service signup, subscription console, AdminUsers redesign, DB audit cleanup 40 modelli/46 migrazioni, soft metrics redesign continuity/preference/None semantics, email provider switch msgraph/gcloud/none, AI chat, recurring schedules, finance, employee portal, CCNL compliance) | 7 file`

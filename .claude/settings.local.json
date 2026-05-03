@@ -3,5 +3,6 @@
     "allow": [
       "Edit(~/.claude/skills/saas-kb-vault/**)"
     ]
-  }
+  },
+  "disableAllHooks": true
 }

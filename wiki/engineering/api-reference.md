@@ -1,153 +1,156 @@
 ---
 tags: [engineering, api, endpoints, contracts]
 created: 2026-04-25
+updated: 2026-05-03
 sources: ""
 ---
 
-# 04 — API Reference
+# API Reference
 
-**Base URL**: `http://localhost:8010/api/v1`
-**Auth**: JWT Bearer token (header `Authorization: Bearer <token>`)
+**Base URL**: `http://localhost:8010/api/v1` (dev) — produzione dietro Caddy.
+**Auth**: JWT Bearer in header `Authorization: Bearer <token>` (canonico). Cookie httpOnly come fallback transitorio.
 
----
-
-## Auth
-
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| POST | /auth/login | Public | Login, returns JWT token + user object |
-| POST | /auth/logout | JWT | Logout |
-| GET | /auth/me | JWT | Current user info |
-| POST | /auth/change-password | JWT | Change password |
-| PUT | /auth/profile | JWT | Update first_name/last_name |
-| POST | /auth/users | JWT (admin) | Create new user |
-
-### POST /auth/login
-**Input**: `{ email, password }`
-**Output 200**: `{ token, user: { id, email, first_name, last_name, role } }`
-
-### POST /auth/users
-**Input**: `{ email, password, first_name, last_name, role? }`
-**Output 201**: `{ user }` | **403** if not admin
+> [!info] Source of truth dei contratti: codice (router FastAPI + schemi Pydantic in `backend/app_api/`) e `.claude/docs/api.md` del repo. Questa pagina è la **vista editoriale per dominio** — descrive cosa fa ogni area API, non i contratti riga per riga.
 
 ---
 
-## Health
+## Auth e identità
 
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET | /health | Public | Returns `{ status: "ok" }` |
+Login, logout, gestione sessione, reset password, profilo utente.
+
+- `POST /auth/login` — autenticazione, ritorna access + refresh token.
+- `POST /auth/refresh` — rotation del refresh token.
+- `POST /auth/logout` — invalidazione lato server.
+- `GET /auth/me` — dati utente corrente.
+- `POST /auth/change-password` — cambio password con validazione robustezza.
+- `PUT /auth/profile` — aggiornamento `first_name`, `last_name`.
+
+**Account activation flow** (worker invitati):
+- `POST /auth/activate/verify?token=...` — pre-validazione token (no consumo).
+- `POST /auth/activate` — consume token + set password + attiva account.
+
+**User management** (admin only):
+- `POST /auth/users` — crea utente nel tenant.
+- `POST /auth/users/{id}/reset-password` — genera password temporanea 12 char (mostrata una sola volta).
+- `DELETE /auth/users/{id}` — hard delete (con guard self e ultimo admin).
+- `GET /auth/users/{id}/audit` — timeline azioni utente da `audit_log`.
+- `GET /auth/workers/unlinked` — worker senza account User collegato.
+
+## Self-service signup
+
+Registrazione tenant nuovi senza intervento manuale.
+
+- `POST /signup` — crea PendingSignup, invia email di conferma.
+- `POST /signup/confirm?token=...` — conferma email, crea Tenant + admin User via helper condiviso, invia welcome email, restituisce JWT.
+- `POST /signup/resend` — re-invia email di conferma (rate-limited).
+
+Trial signup: 7 giorni (env-tunable `SIGNUP_TRIAL_DAYS`). Trial admin-created: 30 giorni.
+
+## Onboarding wizard (tenant admin)
+
+Reachable solo da `role='admin'` con `tenant_id != NULL`. Finché `POST /onboarding/complete` non è invocato, ogni endpoint tenant-scoped ritorna `403 ONBOARDING_REQUIRED` (eccezioni: auth, admin, onboarding, subscription, health).
+
+- `GET /onboarding/state` — stato wizard (current_step, has_profile, activity_id).
+- `POST /onboarding/profile` — Step A (first_name, last_name).
+- `POST /onboarding/activity` — Step B (nome, descrizione, timezone).
+- `POST /onboarding/complete` — finalizzazione (idempotente).
+
+Step C (ruoli) e D (lavoratori) riusano gli endpoint di `/profile/activities/{id}/...` esistenti. Skippabili.
+
+## Subscription self-service (cliente)
+
+Gestione abbonamento dal punto di vista del tenant corrente. `tenant_id` derivato dal JWT, mai dal client. Accessibile anche con `subscription_status='expired'`.
+
+- `GET /subscription` — stato + limiti + usage + catalogo piani.
+- `PUT /subscription` — cambia plan o billing cycle (admin/manager). Downgrade guard ritorna `409 DOWNGRADE_BLOCKED` con dettaglio violazioni.
+- `POST /subscription/cancel` — disattiva auto-renew, accesso fino a expiry.
+- `POST /subscription/reactivate` — riattiva auto-renew.
+
+## Admin (superadmin)
+
+- `POST /admin/tenants` — crea nuovo tenant + admin user (passa per helper condiviso). Welcome email best-effort.
+- `GET /admin/tenants` — lista tenant con stato.
+- `PUT /admin/tenants/{id}` — attiva/disattiva tenant.
+- `POST /admin/tenants/{id}/impersonate` — impersonation con cookie set inline (audit log).
+- `GET /admin/pending-signups` — lista signup self-service in attesa.
+- `POST /admin/pending-signups/{id}/resend` — re-invio manuale email.
+
+## Profile, attività, lavoratori
+
+Endpoint per gestione anagrafica:
+
+- `GET/POST/PUT/DELETE /profile/activities/...` — CRUD attività + sotto-risorse (workers, roles, configurations, drafts).
+- `POST /profile/activities/{aid}/workers/{wid}/invite-user` — crea User inattivo linkato al worker, genera token attivazione, invia email.
+
+## Scheduling
+
+Cuore del prodotto.
+
+- `POST /mvp/generate` — generazione schedule. Payload completo (workers, roles, requirements, availability, constraints, weights, preset references). Risposta: top N generazioni con metriche, hard report, soft report, tabelle by_worker/by_day. Vedi [[engineering/scheduler-engine]].
+- `GET/POST/PUT/DELETE /drafts` — CRUD bozze. Payload include `form_data` JSON completo del Builder.
+- `GET /results` — lista risultati per attività.
+- `GET /results/{id}` — dettaglio con combinazioni.
+- `GET /results/{id}/combinations` — lista combinazioni con metriche.
+- `GET /results/{id}/export.csv` — export CSV server-side.
+- `GET /combinations/{id}` — dettaglio assegnazioni.
+
+## Schedule pubblicati e workflow turni
+
+- `POST /published-schedules` — pubblica una combination ai lavoratori (snapshot).
+- `GET /published-schedules` — lista turni pubblicati.
+- `GET/POST /worker-portal/...` — portale lavoratore (vista turni propri).
+- `GET/POST /availability-requests/...` — richieste disponibilità da viewer/worker, approvazione manager.
+- `GET/POST /swap-requests/...` — peer-to-peer swap con workflow approvazione.
+- `GET/POST /bidding/...` — shift bidding (turni aperti + candidatura + approvazione).
+- `GET/POST /attendance/...` — timbratura GPS, report presenze vs pianificato.
+
+## Schedule ricorrenti
+
+- `GET/POST/PUT/DELETE /recurring/...` — CRUD ricorrenze (weekly/biweekly/monthly/annual), gestione periodi e override per singolo periodo. Estensione automatica `extendNextYear()` per scadenze.
+
+## Compliance contrattuale (CCNL)
+
+- `GET/POST/PUT /contract-profiles/...` — CRUD profili CCNL con limiti normativi + seed profili standard (CCNL Commercio, Ristorazione, ecc.).
+- `GET/POST /ccnl/...` — lookup CCNL ufficiali, validatore conformità payload.
+
+## Preset di configurazione
+
+- `GET/POST/PUT/DELETE /weight-presets` — preset pesi soft (sistema + utente). 403 su modifica/delete preset di sistema.
+- `GET/POST/PUT/DELETE /constraint-presets` — preset hard constraint.
+
+## Finance e operations
+
+- `GET/POST /finance/...` — labor cost dashboard, voci di costo, revenue, logbook.
+- `POST /pos/webhook` — ricezione dati POS via webhook (autenticazione API key, non JWT).
+
+## AI chat
+
+- `POST /ai-chat/messages` — invio messaggio all'assistente Claude API. Tenant isolation, rate-limited (10 req/min/utente), error masking. Context-aware su schedule aperti.
+- `GET /ai-chat/conversations` — lista conversazioni utente.
+
+## Notifiche
+
+- `GET/POST /notifications/...` — gestione notifiche email outbound (tracking, retry).
+- `GET/POST /in-app-notifications/...` — notifiche in-app polling.
+
+## Utility e introspezione
+
+- `GET /health` — health check pubblico.
+- `GET /schema-introspection/...` — introspezione schema DB (admin/dev only).
 
 ---
 
-## Scheduler
+## Convenzioni trasversali
 
-### POST /mvp/generate
-**Auth**: JWT required
+- **Errori standard**: codici HTTP semantici, body `{"error": "<CODE>", "detail": "<msg>", "context": {...}}`. Codici tipici: `ONBOARDING_REQUIRED` (403), `DOWNGRADE_BLOCKED` (409), `WEAK_PASSWORD` (400), `TOKEN_EXPIRED` / `TOKEN_ALREADY_USED` (410), `EMAIL_ALREADY_EXISTS` (409).
+- **Paginazione**: query params `limit` (default 50) + `offset` o `cursor`.
+- **Tenant isolation**: nessun endpoint accetta `tenant_id` dal client — sempre derivato dal JWT.
+- **Rate limiting**: applicato agli endpoint critici (signup, login, ai-chat, password reset).
+- **Audit log**: ogni azione sensibile (login, password change, generazione, publish, cancel subscription, impersonation) viene loggata in `audit_log`.
 
-**Input payload**:
-```json
-{
-  "event": { "name", "startDate", "endDate", "timezone" },
-  "workers": [{
-    "id", "name", "maxDailyHours", "maxWeeklyHours", "minRestHours",
-    "maxConsecutiveDays", "maxConsecutiveNights", "maxShiftsPerDay",
-    "canWorkNights", "canWorkWeekends", "priorityWeight",
-    "skills": [{ "roleId", "level" }]
-  }],
-  "roles": [{ "id", "name" }],
-  "availability": [{ "workerId", "start", "end", "type" }],
-  "requirements": [{
-    "roleId", "roleName", "start", "end", "requiredWorkers", "priorityLevel"
-  }],
-  "hard_constraints": {
-    "noOverlap", "respectAvailability", "minRestHours", "maxDailyHours",
-    "maxWeeklyHours", "maxConsecutiveDays", "maxConsecutiveNights",
-    "maxShiftsPerDay", "nightShiftRestriction", "weekendRestriction"
-  },
-  "hard_constraint_values": {
-    "globalMinRestHours", "globalMaxDailyHours", "globalMaxWeeklyHours",
-    "globalMaxConsecutiveDays", "globalMaxConsecutiveNights", "globalMaxShiftsPerDay"
-  },
-  "soft_weights": {
-    "fairnessWeight", "skillMatchWeight", "preferenceWeight", "pairingWeight",
-    "continuityWeight", "consecutiveNightsWeight", "weekendBalanceWeight",
-    "availabilityQualityWeight", "overtimeRiskWeight", "restRiskWeight"
-  },
-  "strict": true,
-  "seed": 42,
-  "num_generations": 10
-}
-```
+## Pagine collegate
 
-**Output 200**:
-```json
-{
-  "assignments": [...],
-  "generations": [{ "seed", "assignments", "stats", "features", "penalties" }],
-  "schedule": { "id", "event_name", "status" },
-  "report": { "hardReport": { "checks": [...], "allPassed": true } },
-  "tables": { "byWorker": [...], "byDay": [...] },
-  "searchStats": { "totalAttempted", "uniqueFound", "strictFailed" }
-}
-```
-
-**Errors**: 400 invalid payload, 422 infeasible (strict mode)
-
----
-
-## Drafts
-
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET | /drafts | JWT | List drafts. Optional `?activity_id=<uuid>` |
-| POST | /drafts | JWT | Create draft `{ name, form_data, activity_id? }` |
-| GET | /drafts/:id | JWT | Get single draft with form_data |
-| PUT | /drafts/:id | JWT | Update draft |
-| DELETE | /drafts/:id | JWT | Delete draft |
-
----
-
-## Results
-
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET | /results | JWT | List results. Optional `?activity_id=<uuid>` |
-| GET | /results/:id | JWT | Get result with combinations |
-| GET | /results/:id/combinations | JWT | List combinations for result |
-| GET | /results/:id/export.csv | JWT | Export CSV. Optional `?combination_id=<uuid>` |
-| GET | /combinations/:id | JWT | Get combination with assignments |
-
----
-
-## Activities & Profile
-
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET | /profile/activities | JWT | List activities |
-| POST | /profile/activities | JWT | Create activity |
-| GET | /profile/activities/:id | JWT | Get activity (with workers, roles, configs) |
-| PUT | /profile/activities/:id | JWT | Update activity |
-| DELETE | /profile/activities/:id | JWT | Delete activity |
-| GET | /profile/activities/:id/workers | JWT | List activity workers |
-| POST | /profile/activities/:id/workers | JWT | Create worker + link |
-| PUT | /profile/activities/:id/workers/:wid | JWT | Update worker |
-| GET | /profile/activities/:id/roles | JWT | List activity roles |
-| POST | /profile/activities/:id/roles | JWT | Create role + link |
-| GET | /profile/activities/:id/configurations | JWT | List configurations |
-| POST | /profile/activities/:id/configurations | JWT | Create configuration |
-| PUT | /profile/activities/:id/configurations/:cid | JWT | Update configuration |
-| DELETE | /profile/activities/:id/configurations/:cid | JWT | Delete configuration |
-| GET | /profile/activities/:id/drafts | JWT | List activity drafts |
-
----
-
-## Weight Presets
-
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET | /weight-presets | JWT | List system + user presets |
-| POST | /weight-presets | JWT | Create preset |
-| GET | /weight-presets/:id | JWT | Get preset |
-| PUT | /weight-presets/:id | JWT | Update (403 for system presets) |
-| DELETE | /weight-presets/:id | JWT | Delete (403 for system presets) |
+- [[engineering/architecture]]
+- [[engineering/auth-and-security]]
+- [[engineering/scheduler-engine]]
+- [[engineering/database-schema]]

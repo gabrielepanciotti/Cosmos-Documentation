@@ -45,7 +45,8 @@
               "title": "log"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -201,27 +202,38 @@
       "daily-notes:Apri nota del giorno": false,
       "templates:Inserisci modello": false,
       "command-palette:Apri riquadro comandi": false,
-      "bases:Crea nuova Base": false
+      "bases:Crea nuova Base": false,
+      "templater-obsidian:Templater": false,
+      "mermaid-tools:Open Mermaid Toolbar": false,
+      "obsidian-excalidraw-plugin:New drawing": false,
+      "githobs:Manage a github issue": false
     }
   },
-  "active": "779f2470d4680959",
+  "active": "824c7eff33cd2f79",
   "lastOpenFiles": [
+    "wiki/index.md.tmp.44112.1777823958576",
+    "wiki/engineering/scheduler-engine.md.tmp.44112.1777823927836",
+    "wiki/engineering/deployment.md.tmp.44112.1777823873961",
+    "wiki/engineering/frontend.md.tmp.44112.1777823839597",
+    "wiki/engineering/auth-and-security.md.tmp.44112.1777823784959",
+    "wiki/engineering/api-reference.md.tmp.44112.1777823739078",
+    "wiki/engineering/database-schema.md.tmp.44112.1777823682681",
+    "wiki/engineering/architecture.md.tmp.44112.1777823632320",
+    "SYSTEM_PROMPT.md",
+    "00_meta/Flussi-SaaS.md",
+    "00_meta/Flussi-SaaS.md.tmp.2796.1777820173883",
+    "00_meta/Plugin-Guida.md",
+    "00_meta/Plugin-Guida.md.tmp.2796.1777820106973",
+    "00_meta/Claude-Workflow.md",
+    "00_meta/Claude-Workflow.md.tmp.2796.1777820060817",
+    "00_meta/README.md",
+    "CLAUDE.md",
     "wiki/log.md",
-    "wiki/log.md.tmp.41784.1777202952458",
-    "wiki/index.md.tmp.41784.1777202932295",
     "wiki/marketing/visual-identity.md",
-    "wiki/marketing/visual-identity.md.tmp.41784.1777202883963",
     "wiki/marketing/messaging.md",
-    "wiki/marketing/messaging.md.tmp.41784.1777202850417",
     "wiki/legal/privacy-policy-template.md",
-    "wiki/legal/privacy-policy-template.md.tmp.41784.1777202804186",
     "wiki/legal/tos-template.md",
-    "wiki/legal/tos-template.md.tmp.41784.1777202792141",
-    "wiki/marketing/brand-identity.md.tmp.41784.1777202767894",
     "wiki/product/algorithm.md",
-    "wiki/product/algorithm.md.tmp.41784.1777202654300",
-    "wiki/product/project-summary.md.tmp.41784.1777202580564",
-    "wiki/customers/personas.md.tmp.41784.1777202521970",
     "wiki/finance/unit-economics.md",
     "wiki/finance/business-plan.md",
     "wiki/finance/funding-roadmap.md",
@@ -235,13 +247,6 @@
     "wiki/sales/engagement-models.md",
     "wiki/sales/pricing-tiers.md",
     "wiki/product/features.md",
-    "SYSTEM_PROMPT.md",
-    "wiki/synthesis/README.md",
-    "raw/README.md",
-    "archive/README.md",
-    "archive/2026-04-25_pre-restructure/README.md",
-    "archive/2026-04-25_pre-restructure/clickup_todolist.md",
-    "archive/2026-04-25_pre-restructure/docs/plans/2026-03-16-published-schedules.md",
     "Senza nome.canvas"
   ]
 }

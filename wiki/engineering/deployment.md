@@ -1,35 +1,36 @@
 ---
 tags: [engineering, deployment, docker, infrastructure]
 created: 2026-04-25
+updated: 2026-05-03
 sources: ""
 ---
 
-# 08 — Deployment
+# Deployment
 
-## Prerequisites
-- Docker Desktop (Windows)
-- Git
-- Python 3.11+ with venv
-- Node.js 18+
+## Prerequisiti
 
-## Environment Architecture
+- Docker Desktop (Windows) — host di sviluppo Gabriele.
+- Git e GitHub CLI (`gh`).
+- **Python 3.13** (standard VUS COM) con `.venv/` nella root del backend.
+- Node.js 18+.
 
-| Component | Development | Production |
-|-----------|-------------|------------|
-| Database | Docker (port 5434) | Docker (port 5434) |
-| Backend | Local venv (port 8010) | Docker (port 8010) |
-| Frontend | Vite dev server (port 3010) | Nginx Docker (port 9010) |
-| pgAdmin | Global C:/srv/pgadmin/ (port 5050) | Same |
+## Architettura ambienti
 
-**Env files**: `.env` (dev, default) + `.env.production` (prod, read by docker-compose.prod.yml)
-**Switch**: `.\menu.ps1` option [20], or change `APP_ENV` in `.env`
+| Componente | Sviluppo | Produzione |
+|---|---|---|
+| Database | Docker (porta 5434) | Docker (porta 5434) |
+| Backend | uvicorn locale da `.venv` (porta 8010) | gunicorn + UvicornWorker in Docker (porta 8010) |
+| Frontend | Vite dev server (porta 3010) | Nginx in Docker (porta 9010) |
+| Reverse proxy | — | Caddy (TLS automatico) |
+| pgAdmin | Globale `C:/srv/pgadmin/` (porta 5050) | Stesso, condiviso ecosistema VUS COM |
 
----
+**File env**: `.env` (dev, default) + `.env.production` (prod, letto da `docker-compose.prod.yml`). Mai copiare: Docker legge direttamente.
+**Switch dev/prod**: `.\menu.ps1` opzione [20], oppure `APP_ENV` in `.env`.
 
-## Dev Setup from Scratch
+## Setup dev da zero
 
 ```bash
-# 1. Clone and configure
+# 1. Clone e configurazione
 git clone <repo-url>
 cd SheetBoss
 cp .env.example .env
@@ -41,106 +42,150 @@ python -m venv .venv
 pip install -r requirements.txt
 cd ..
 
-# 3. Frontend dependencies
+# 3. Frontend
 cd frontend && npm install && cd ..
 
-# 4. Start DB
+# 4. DB
 docker compose up -d
 
-# 5. Database setup
-cd backend
-.venv/Scripts/activate
+# 5. Schema + seed
+cd backend && .venv/Scripts/activate
 alembic upgrade head
 python -m app.seed
 python -m app.seed_demo
+python -m app.seed_roles_demo
 
-# 6. Start services (2 terminals)
-# Terminal 1: Backend
-cd backend && .venv/Scripts/activate && flask run --host 0.0.0.0 --port 8010 --reload
+# 6. Servizi (2 terminali)
+# Terminale 1 — backend FastAPI
+cd backend && .venv/Scripts/activate && uvicorn asgi:app --host 0.0.0.0 --port 8010 --reload
 
-# Terminal 2: Frontend
+# Terminale 2 — frontend
 cd frontend && npm run dev
 
-# Or: use interactive menu
+# Oppure menu interattivo
 .\menu.ps1
 ```
 
-**Access**: Frontend http://localhost:3010 | API http://localhost:8010/api/v1/health | Login: `admin@local.dev` / `admin123!`
+**Accesso dev**: Frontend http://localhost:3010 — API http://localhost:8010/api/v1/health — Login `admin@local.dev` / `admin123!`.
 
----
+## Variabili d'ambiente
 
-## Environment Variables
+### Obbligatorie
 
-### Required
-| Variable | Example | Note |
-|----------|---------|------|
-| APP_ENV | development | development / production |
-| POSTGRES_USER | sheetboss | |
-| POSTGRES_PASSWORD | sheetboss | Change in prod |
-| POSTGRES_DB | sheetboss_dev | |
-| DATABASE_URL | postgresql://sheetboss:sheetboss@localhost:5434/sheetboss_dev | localhost in dev, db:5432 in prod |
-| SECRET_KEY | change-me | Change in prod |
-| JWT_SECRET_KEY | change-me | Change in prod |
+| Variabile | Esempio | Note |
+|---|---|---|
+| `APP_ENV` | development | development / production |
+| `POSTGRES_USER` | sheetboss | |
+| `POSTGRES_PASSWORD` | sheetboss | Cambiare in prod |
+| `POSTGRES_DB` | sheetboss_dev | |
+| `DATABASE_URL` | `postgresql://sheetboss:sheetboss@localhost:5434/sheetboss_dev` | localhost in dev, db:5432 in prod |
+| `SECRET_KEY` | change-me | Cambiare in prod (32+ char random) |
+| `JWT_SECRET_KEY` | change-me | Cambiare in prod |
+| `APP_URL` | http://localhost:3010 | Base URL frontend, usato per link nelle email (activation, signup confirmation, ...) |
 
-### Optional
-| Variable | Default | Note |
-|----------|---------|------|
-| FLASK_ENV | development | |
-| JWT_ACCESS_TOKEN_EXPIRES | 3600 | Seconds |
-| CORS_ORIGINS | http://localhost:3010 | |
-| SOLVER_TIME_LIMIT_SECONDS | 60 | |
-| SOLVER_RANDOM_SEED | 42 | |
+### Opzionali — generali
 
-### Microsoft Graph (not implemented, planned MVP2)
-| Variable | Note |
-|----------|------|
-| MICROSOFT_CLIENT_ID | Azure AD app |
-| MICROSOFT_CLIENT_SECRET | |
-| MICROSOFT_TENANT_ID | |
-| DEFAULT_SENDER_EMAIL | |
+| Variabile | Default | Note |
+|---|---|---|
+| `JWT_ACCESS_TOKEN_EXPIRES` | 3600 | Secondi |
+| `CORS_ORIGINS` | http://localhost:3010 | |
+| `SOLVER_TIME_LIMIT_SECONDS` | 60 | |
+| `SOLVER_RANDOM_SEED` | 42 | |
+| `SIGNUP_TRIAL_DAYS` | 7 | Durata trial signup self-service. Trial admin-created sempre 30g. |
 
----
+### Email provider (uno dei tre)
 
-## Production Build
+| Variabile | Note |
+|---|---|
+| `EMAIL_PROVIDER` | `msgraph` \| `gcloud` \| `none` (default `none`, mock con log) |
+| `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, `MICROSOFT_TENANT_ID`, `DEFAULT_SENDER_EMAIL` | Solo se `EMAIL_PROVIDER=msgraph` |
+| `GCLOUD_SA_JSON` | Path al file JSON service account (DWD abilitato). Solo se `EMAIL_PROVIDER=gcloud` |
+
+### AI chat
+
+| Variabile | Note |
+|---|---|
+| `ANTHROPIC_API_KEY` | API key Claude per `/api/v1/ai-chat` |
+| `AI_CHAT_RATE_LIMIT` | Default 10 req/min/utente |
+
+## Build produzione
 
 ```bash
-# Full stack via Docker Compose
+# Full stack
 docker compose -f docker-compose.prod.yml --env-file .env.production up --build -d
 
-# Frontend standalone
-cd frontend && npm run build    # Output in dist/
+# Frontend standalone (build statica)
+cd frontend && npm run build  # output in dist/
 
-# Backend standalone
-cd backend && pip install -r requirements.txt && gunicorn -c gunicorn.conf.py wsgi:app
+# Backend standalone (raro, di norma in Docker)
+cd backend && pip install -r requirements.txt && \
+  gunicorn --worker-class uvicorn.workers.UvicornWorker --config gunicorn.conf.py asgi:app
 ```
 
----
-
-## Useful Commands
+## Comandi utili
 
 ```bash
-# Dev services
-docker compose up -d                   # Start DB only
-docker compose down                    # Stop DB
+# Servizi dev
+docker compose up -d        # solo DB
+docker compose down
 
-# Prod services
+# Servizi prod
 docker compose -f docker-compose.prod.yml --env-file .env.production up --build -d
 docker compose -f docker-compose.prod.yml --env-file .env.production logs -f
+docker compose -f docker-compose.prod.yml --env-file .env.production exec backend alembic upgrade head
 
-# DB shell
+# Shell DB
 psql -h localhost -p 5434 -U sheetboss -d sheetboss_dev
 
-# Migrations
+# Migrazioni
 cd backend && .venv/Scripts/activate
-alembic revision --autogenerate -m "description"
+alembic revision --autogenerate -m "descrizione"
 alembic upgrade head
 alembic downgrade -1
 
-# Tests
-cd backend && .venv/Scripts/activate && pytest -v
-cd backend && .venv/Scripts/activate && pytest --cov=app
+# Test
+cd backend && .venv/Scripts/activate
+pytest -v
+pytest --cov=app
+```
+
+## Reset DB completo (in caso di corruzione)
+
+```bash
+psql -h localhost -p 5434 -U sheetboss -d sheetboss_dev \
+  -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+cd backend && .venv/Scripts/activate
+alembic upgrade head
+python -m app.seed && python -m app.seed_demo && python -m app.seed_roles_demo
+```
+
+> [!warning] Eseguire SEMPRE i 3 seed nell'ordine. Senza `seed_roles_demo` mancano i ruoli demo per i tenant di prova.
+
+## Rollback
+
+```bash
+# Dev
+cd backend && .venv/Scripts/activate && alembic downgrade -1
+
+# Prod
+docker compose -f docker-compose.prod.yml --env-file .env.production exec backend alembic downgrade -1
 ```
 
 ## pgAdmin
-Global setup at `C:/srv/pgadmin/` — `docker compose up -d`.
-SheetBoss server: localhost:5434. Login: admin@vuscom.it / Vus7410!
+
+Setup globale in `C:/srv/pgadmin/` — `cd C:/srv/pgadmin && docker compose up -d`.
+Server pre-configurati:
+- VUS COM (Hub Offerte / Cruscotto / ETL) — localhost:5432
+- SheetBoss — localhost:5434
+
+Login: `admin@vuscom.it` / `Vus7410!`.
+
+## Hosting produzione
+
+> [!info] Decisione hosting (Hetzner vs IT-only) ancora aperta — vedi [[legal/gdpr-compliance]] per i vincoli di sovranità dato.
+
+## Pagine collegate
+
+- [[engineering/architecture]]
+- [[engineering/auth-and-security]]
+- [[operations/operations]]

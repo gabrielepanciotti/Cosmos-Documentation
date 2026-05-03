@@ -1,0 +1,18 @@
+# MCP — contiene API key in chiaro
+.mcp.json
+
+# Claude Code — settings locali per-utente
+.claude/settings.local.json
+
+# Obsidian — workspace state (rumoroso, per-device)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/graph.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tooling
+.playwright-mcp/
