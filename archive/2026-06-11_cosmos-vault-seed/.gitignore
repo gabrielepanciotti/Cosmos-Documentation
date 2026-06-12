@@ -1,0 +1,15 @@
+# Obsidian local state
+.obsidian/workspace*
+.obsidian/cache
+.obsidian/workspace.json
+.obsidian/workspaces.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+*.tmp
+*.swp
+*~

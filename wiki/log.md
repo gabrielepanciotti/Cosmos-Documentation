@@ -46,3 +46,7 @@ Formato: `YYYY-MM-DD HH:MM | MODALITÀ | descrizione | file toccati (N)`
 ## 2026-05-03
 
 - `2026-05-03 17:59 | SYNC-FROM-CODE | engineering: riscritte 7 pagine in italiano allineate a stato attuale (FastAPI root ASGI 25/25 blueprint, JWT Bearer+cookie, RBAC ibrido, onboarding wizard, self-service signup, subscription console, AdminUsers redesign, DB audit cleanup 40 modelli/46 migrazioni, soft metrics redesign continuity/preference/None semantics, email provider switch msgraph/gcloud/none, AI chat, recurring schedules, finance, employee portal, CCNL compliance) | 7 file`
+
+## 2026-06-11
+
+- `2026-06-11 09:10 | INGEST | Archiviato seed vault storico C:/srv/cosmos-vault (22 md: Vision, Tech Overview, ADR-001, daily aprile, templates) in archive/2026-06-11_cosmos-vault-seed/ — questa KB diventa il vault ufficiale Cosmos (PATH_VAULT_COSMOS) | 25 file`

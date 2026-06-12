@@ -106,6 +106,7 @@ Lista generata automaticamente dal codice. Aggiornata dal git hook pre-commit.
 | `POST` | `/api/v1/ai/wizard/start` | ai-wizard |
 | `POST` | `/api/v1/ai/wizard/message` | ai-wizard |
 | `POST` | `/api/v1/ai/wizard/edit` | ai-wizard |
+| `POST` | `/api/v1/ai/wizard/goto` | ai-wizard |
 | `POST` | `/api/v1/ai/wizard/generate` | ai-wizard |
 | `GET` | `/api/v1/ai/wizard/sessions/me` | ai-wizard |
 | `GET` | `/api/v1/ai/wizard/sessions` | ai-wizard |
