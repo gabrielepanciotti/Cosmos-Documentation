@@ -16,3 +16,6 @@ Thumbs.db
 
 # Tooling
 .playwright-mcp/
+
+# Obsidian plugin settings hold API keys and certificates (security 2026-12-07)
+.obsidian/plugins/*/data.json
